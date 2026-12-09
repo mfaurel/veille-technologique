@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veille tech — 2026-05-04</title>
+<style>
+:root {
+  --bg:#f6f7f9; --card:#fff; --fg:#1f2430; --muted:#667085; --line:#e4e7ec;
+  --accent:#2563eb; --th:#f2f4f7;
+  --crit:#d92d20; --crit-bg:#fef3f2;
+  --high:#dc6803; --high-bg:#fffaeb;
+  --med:#a16207;  --med-bg:#fefce8;
+  --info:#667085; --info-bg:#f2f4f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1117; --card:#171a22; --fg:#e6e8ee; --muted:#98a2b3; --line:#2a2f3a;
+    --accent:#6ea8ff; --th:#1e222c;
+    --crit:#ff6b60; --crit-bg:#2a1513;
+    --high:#ffa94d; --high-bg:#2a1f10;
+    --med:#e3c04d;  --med-bg:#26220f;
+    --info:#98a2b3; --info-bg:#1e222c;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg);
+  color:var(--fg); line-height:1.55; }
+.container { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 4rem; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.back { display:inline-block; margin-bottom:1rem; font-size:.9rem; }
+
+h1 { font-size:1.7rem; margin:.25rem 0 .5rem; }
+h2 { font-size:1.3rem; margin:2.2rem 0 .8rem; padding-bottom:.35rem; border-bottom:2px solid var(--line);
+  scroll-margin-top:4rem; }
+h3 { font-size:1.02rem; margin:1.4rem 0 .5rem; }
+p { margin:.5rem 0; }
+hr { border:none; border-top:1px solid var(--line); margin:2rem 0; }
+strong { font-weight:600; }
+em { color:var(--muted); font-style:normal; }
+
+blockquote { margin:.5rem 0 1rem; padding:.5rem .9rem; background:var(--card);
+  border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; color:var(--muted); }
+
+ul { margin:.4rem 0 .4rem 1.3rem; }
+li { margin:.4rem 0; }
+
+/* navigation par thème */
+nav.toc { position:sticky; top:0; z-index:5; display:flex; gap:.4rem; flex-wrap:wrap;
+  padding:.6rem 0; margin-bottom:.5rem; background:var(--bg); border-bottom:1px solid var(--line); }
+nav.toc a { padding:.25rem .7rem; font-size:.85rem; background:var(--card);
+  border:1px solid var(--line); border-radius:999px; color:var(--fg); }
+nav.toc a:hover { border-color:var(--accent); text-decoration:none; }
+
+/* cartes par thème */
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:.3rem 1.2rem 1rem; margin-top:1.4rem; }
+section.card > h2 { border:none; margin:.8rem 0 .4rem; padding:0; }
+section.card h3 { margin:1.2rem 0 .3rem; padding-bottom:.25rem; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+section.card > ul { list-style:none; margin:.4rem 0; }
+section.card > ul > li, section.card h3 + ul > li { padding:.55rem 0; border-bottom:1px solid var(--line); margin:0; }
+section.card ul > li:last-child { border-bottom:none; }
+section.card .table-wrap { background:transparent; }
+section.retenir { border-left:4px solid var(--crit); }
+section.retenir > ul > li { border-bottom:none; padding:.3rem 0; }
+footer.sources { margin-top:1.5rem; color:var(--muted); font-size:.85rem; }
+footer.sources h3 { font-size:.85rem; margin:0 0 .3rem; }
+
+/* tableaux */
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card);
+  margin:.5rem 0 1rem; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th { background:var(--th); text-align:left; font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.03em; color:var(--muted); white-space:nowrap; }
+th, td { padding:.55rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:var(--th); }
+
+/* niveaux de criticité */
+section.sev { margin:1rem 0 1.4rem; }
+section.card section.sev > h3 { text-transform:none; letter-spacing:0; border:none; }
+section.sev > h3 { display:inline-block; padding:.25rem .8rem; border-radius:999px; font-size:.95rem; margin:0 0 .3rem; }
+section.sev-crit > h3 { background:var(--crit-bg); color:var(--crit); }
+section.sev-high > h3 { background:var(--high-bg); color:var(--high); }
+section.sev-med  > h3 { background:var(--med-bg);  color:var(--med); }
+section.sev-info > h3 { background:var(--info-bg); color:var(--info); }
+section.sev-crit .table-wrap { border-left:4px solid var(--crit); }
+section.sev-high .table-wrap { border-left:4px solid var(--high); }
+section.sev-med  .table-wrap { border-left:4px solid var(--med); }
+section.sev-info .table-wrap { border-left:4px solid var(--info); }
+
+/* score CVSS */
+.cvss { display:inline-block; min-width:2.6rem; text-align:center; padding:.1rem .45rem; border-radius:6px;
+  font-weight:700; font-variant-numeric:tabular-nums; }
+.cvss-c { background:var(--crit); color:#fff; }
+.cvss-h { background:var(--high); color:#fff; }
+.cvss-m { background:var(--med-bg); color:var(--med); border:1px solid var(--med); }
+.cvss-l { background:var(--info-bg); color:var(--info); }
+.cvss-na { color:var(--muted); }
+
+/* page d'index */
+header { border-bottom:2px solid var(--line); padding-bottom:1rem; margin-bottom:1.5rem; }
+header h1 { color:var(--accent); }
+header p { color:var(--muted); font-size:.9rem; }
+.report-list { list-style:none; margin:0; }
+.report-list a { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; background:var(--card);
+  border:1px solid var(--line); border-radius:8px; color:var(--fg); }
+.report-list a:hover { border-color:var(--accent); text-decoration:none; }
+.report-list .date { font-weight:600; color:var(--accent); min-width:7rem; }
+.report-list .count { margin-left:auto; font-size:.8rem; color:var(--muted); }
+
+@media (max-width:640px) { h1 { font-size:1.4rem; } th, td { padding:.45rem .5rem; } }
+</style>
+</head>
+<body><div class="container">
+<a class="back" href="index.html">← Retour</a>
+<nav class="toc"><a href="#intelligence-artificielle">Intelligence Artificielle</a><a href="#it-decideurs">IT &amp; Décideurs</a><a href="#autres">Autres</a><a href="#securite">Sécurité</a></nav><h1 id="veille-tech-lundi-4-mai-2026">Veille Tech — lundi 4 mai 2026</h1>
+<blockquote>
+<p>⚠️ Flux indisponibles : Jira Releases (fallback)<br />
+Erreur exacte : <code>HTTP 403 with UA=Mozilla/5.0 (Windows NT 10.0;</code> — le flux Atlassian bloque les requêtes automatisées (accès refusé par l'hôte).</p>
+<p>109 articles · 9 sources · 4 derniers jours</p>
+</blockquote>
+<hr />
+<section class="card"><h2 id="intelligence-artificielle">Intelligence Artificielle</h2>
+<ul>
+<li>
+<p><strong><a href="https://www.technologyreview.com/2026/05/01/1136800/musk-v-altman-week-1-musk-says-he-was-duped-warns-ai-could-kill-us-all-and-admits-that-xai-distills-openais-models/">Musk v. Altman week 1 : Elon Musk says he was duped, warns AI could kill us all, and admits that xAI distills OpenAI's models</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — [01 mai]<br />
+  Lors de la première semaine du procès Musk vs OpenAI, Elon Musk a témoigné qu'il avait été berné sur la vocation nonprofit de l'organisation et reconnu que xAI distille les modèles d'OpenAI.</p>
+</li>
+<li>
+<p><strong><a href="https://www.technologyreview.com/2026/05/01/1136779/cyber-insecurity-in-the-ai-era/">Cyber-Insecurity in the AI Era</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — [01 mai]<br />
+  La cybersécurité était déjà sous tension avant l'IA. Maintenant que l'IA élargit la surface d'attaque et ajoute de la complexité, les limites des approches de sécurité héritées deviennent évidentes.</p>
+</li>
+<li>
+<p><strong><a href="https://www.technologyreview.com/2026/05/01/1136772/operationalizing-ai-for-scale-and-sovereignty/">Operationalizing AI for Scale and Sovereignty</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — [01 mai]<br />
+  Les entreprises reprennent le contrôle de leurs données pour adapter l'IA à leurs besoins, entre maîtrise de la souveraineté et circulation sécurisée de l'information.</p>
+</li>
+<li>
+<p><strong><a href="https://www.technologyreview.com/2026/05/01/1136739/a-new-t-mobile-network-for-christians-aims-to-block-porn-and-gender-related-content/">A new US phone network for Christians aims to block porn and gender-related content</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — [01 mai]<br />
+  Un nouveau réseau mobile américain destiné aux chrétiens va bloquer le contenu pornographique — une première pour un opérateur US, selon des experts en sécurité réseau.</p>
+</li>
+<li>
+<p><strong><a href="https://www.technologyreview.com/2026/04/30/1136721/this-startups-new-mechanistic-interpretability-tool-lets-you-debug-llms/">This startup's new mechanistic interpretability tool lets you debug LLMs</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — [30 avr.]<br />
+  La startup Goodfire a publié Silico, un outil d'interprétabilité mécaniste permettant aux chercheurs d'inspecter et d'ajuster le traitement interne des modèles de langage.</p>
+</li>
+</ul>
+<hr />
+</section><section class="card"><h2 id="it-decideurs">IT &amp; Décideurs</h2>
+<ul>
+<li>
+<p><strong><a href="https://www.silicon.fr/business-1367/ia-gafam-infrastructure-226994">Les GAFAM plaident le bien-fondé de leurs dépenses dans l'IA</a></strong> — <code>IT/décideurs</code> — <em>Silicon.fr</em> — [30 avr.]<br />
+  Dans le cadre de leurs résultats trimestriels, les GAFAM ont affiché leur confiance dans leurs investissements massifs en infrastructure IA.</p>
+</li>
+<li>
+<p><strong><a href="https://www.silicon.fr/business-1367/stargate-le-grand-chantier-dopenai-qui-se-degonfle-226999">Stargate : le grand chantier d'OpenAI qui se dégonfle</a></strong> — <code>IT/décideurs</code> — <em>Silicon.fr</em> — [30 avr.]<br />
+  Annoncé à 500 milliards $, le mégaprojet d'infrastructure d'OpenAI a été largement reconfiguré, même si Sam Altman maintient ses ambitions initiales.</p>
+</li>
+<li>
+<p><strong><a href="https://www.silicon.fr/data-ia-1372/mistral-ai-workflows-226978">Mistral AI structure une brique agentique autour du moteur Temporal</a></strong> — <code>IT/décideurs</code> — <em>Silicon.fr</em> — [30 avr.]<br />
+  Mistral AI a adapté l'orchestrateur Temporal et y a associé un SDK Python pour coder des workflows agentiques déterministes.</p>
+</li>
+</ul>
+<hr />
+</section><section class="card"><h2 id="autres">Autres</h2>
+<h3 id="developpement-programmation">Développement &amp; Programmation</h3>
+<ul>
+<li>
+<p><strong><a href="https://dev.to/itswinancher/pourquoi-jai-cree-t2decode-lapprentissage-technique-sans-dependre-du-cloud-31d0">Pourquoi j'ai créé T2DECODE : l'apprentissage technique sans dépendre du Cloud</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Retour d'expérience d'un lycéen (2022-2025) qui a créé sa propre plateforme d'apprentissage technique pour s'affranchir des dépendances cloud.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/bahubali_magadum_/the-myth-of-seamless-figma-to-production-workflows-bj2">The Myth of Seamless Figma-to-Production Workflows</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Pourquoi Figma MCP seul ne suffit pas à garantir une UI production-ready et ce que les équipes produit doivent faire en plus.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/softdev0129/i-built-a-conversational-car-marketplace-powered-by-llms-4d3n">I built a Conversational Car Marketplace powered by LLMs</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Exploration d'un marché automobile conversationnel où les utilisateurs interagissent en langage naturel plutôt que via des filtres rigides.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/kotaroyamame/what-should-humans-design-when-ai-can-write-most-of-the-code-pp7">What Should Humans Design When AI Can Write Most of the Code?</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  L'IA peut désormais écrire du code — pas parfaitement, pas toujours de façon sûre — mais elle le peut. Qu'est-ce que cela laisse aux développeurs humains ?</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/iprajapatiparesh/stop-trapping-react-state-sync-your-filters-to-the-url-32bb">Stop Trapping React State: Sync Your Filters to the URL</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Comment synchroniser l'état des filtres dans l'URL pour permettre le partage de tableaux de bord dans les applications B2B SaaS.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/iprajapatiparesh/stop-crashing-3rd-party-apis-throttling-laravel-jobs-1eba">Stop Crashing 3rd Party APIs: Throttling Laravel Jobs</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Techniques de throttling des jobs Laravel pour respecter les limites de débit des APIs tierces sans saturer les systèmes externes.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/codehuntersharath/you-dont-need-python-to-build-ai-apps-javascript-developers-read-this-19op">You Don't Need Python to Build AI Apps (JavaScript Developers Read This)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Les développeurs JavaScript peuvent désormais construire de vraies applications IA en production sans apprendre Python.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/canro91/coding-for-a-living-is-more-performance-than-code-2ik6">Coding For A Living Is More Performance Than Code</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  80% du temps de développeur professionnel est en réalité consacré à des rituels Scrum, des réunions et Jira plutôt qu'au vrai code.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/vishal_koriya_cc39200afeb/we-stopped-chasing-perfection-the-system-got-better-5c2i">We stopped chasing perfection. The system got better</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Arrêter de vouloir tout parfaire (validation stricte, données propres, zéro inconsistance) a paradoxalement amélioré la qualité des flux.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/agentkit/six-accessibility-failures-we-keep-finding-in-woocommerce-stores-and-the-plugins-that-cause-them-1lpf">Six Accessibility Failures We Keep Finding in WooCommerce Stores</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Les six problèmes d'accessibilité les plus récurrents dans les boutiques WooCommerce et les plugins qui en sont responsables.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/agentkit/what-is-a-vpat-a-plain-english-guide-for-b2b-saas-and-service-providers-57d0">What Is a VPAT? A Plain-English Guide for B2B SaaS</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Guide pratique sur le VPAT (Voluntary Product Accessibility Template) pour les éditeurs SaaS B2B confrontés aux demandes des prospects.</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/whitetirocket/why-your-passport-photo-keeps-getting-rejected-its-the-file-not-the-picture-23cn">Why your passport photo keeps getting rejected (it's the file, not the picture)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [04 mai]<br />
+  Les rejets de photos de passeport sur les portails gouvernementaux viennent souvent du format de fichier, pas de la photo elle-même.</p>
+</li>
+<li>
+<p><strong><a href="https://blog.feld.me/posts/2026/04/open-source-does-not-imply-open-community/">Open Source Does Not Imply Open Community</a></strong> — <code>programming</code> — <em>Lobste.rs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://c3-lang.org/blog/unsigned-sizes-a-five-year-mistake/">Unsigned sizes: a five year mistake</a></strong> — <code>c</code> — <em>Lobste.rs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://peps.python.org/pep-0661/">PEP 661 – Sentinel Values, accepted 5 years later</a></strong> — <code>python</code> — <em>Lobste.rs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://www.camilleroux.com/veille-54-lactu-de-la-semaine/">Veille #54 — Les 35 actus dev qu'il ne fallait pas rater cette semaine</a></strong> — <code>dev</code> — <em>Journal du Hacker</em> — [01 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://christophermeiklejohn.com/ai/personal/phish/flow/agents/2026/05/03/rift.html">For thirty years I programmed with Phish on, every day. In 2026, the music is out of phase with the work</a></strong> — <code>culture</code> — <em>Lobste.rs</em> — [03 mai]<br />
+  Un beau témoignage personnel sur la pratique du développement, interrompu par le passage aux LLMs.</p>
+</li>
+<li>
+<p><strong><a href="https://opensource.microsoft.com/blog/2026/04/28/continuing-the-story-of-early-dos-development/">Continuing the story of early DOS development</a></strong> — <code>programming</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://seiya.me/blog/microkernel-ipc-design">Designing microkernel IPC</a></strong> — <code>osdev</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+</ul>
+<h3 id="web-infra">Web &amp; Infra</h3>
+<ul>
+<li>
+<p><strong><a href="https://ikesau.co/blog/dithering-with-css/">dithering with css</a></strong> — <code>web</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://git-async.donk.systems/">git-async web demo - A git browser in the browser</a></strong> — <code>web</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://notepad-plus-plus.org/news/npp-trademark-infringement/">Fake Notepad++ for Mac</a></strong> — <code>web</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://lobste.rs/s/ncngka/what_fun_websites_do_you_know">What fun websites do you know?</a></strong> — <code>web</code> — <em>Lobste.rs</em> — [02 mai]<br />
+  Thread collaboratif listant des sites web amusants et insolites à explorer.</p>
+</li>
+<li>
+<p><strong><a href="https://purplesyringa.moe/blog/this-wasm-interpreter-fits-in-a-qr-code/">This Wasm interpreter fits in a QR code</a></strong> — <code>assembly</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://raw.githubusercontent.com/git/git/e83c5163316f89bfbde7d9ab23ca2e25604af290/README">GIT - the stupid content tracker (2005)</a></strong> — <code>vcs</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://nesbitt.io/2026/05/02/a-github-for-maintainers.html">A GitHub for maintainers</a></strong> — <code>vcs</code> — <em>Lobste.rs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://formations.microlinux.fr/git/a-propos/">Git par la pratique - cours gratuit en ligne</a></strong> — <code>git</code> — <em>Journal du Hacker</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://mydbanotebook.org/posts/pgbackrest-is-dead.-now-what/">pgBackRest is dead. Now what?</a></strong> — <code>databases</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+</ul>
+<h3 id="linux-systemes">Linux &amp; Systèmes</h3>
+<ul>
+<li>
+<p><strong><a href="https://evertpot.com/broadcasting-gps-on-local-network/">Broadcasting GPS on the local network</a></strong> — <code>linux</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://kokada.dev/blog/my-favorite-device-is-a-chromebook-without-chromeos/">My favorite device is a Chromebook, without ChromeOS</a></strong> — <code>linux</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://emirb.github.io/blog/microvm-2026/">Your Container Is Not a Sandbox</a></strong> — <code>vibecoding</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://isene.org/2026/05/Audience-of-One.html">A desktop made for one</a></strong> — <code>vibecoding</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://larsfaye.com/articles/agentic-coding-is-a-trap">Agentic Coding is a Trap</a></strong> — <code>vibecoding</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://xogium.me/the-text-mode-lie-why-modern-tuis-are-a-nightmare-for-accessibility">The text mode lie: why modern TUIs are a nightmare for accessibility</a></strong> — <code>a11y</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="http://oldvcr.blogspot.com/2026/05/testing-macos-on-apple-network-server.html">Testing MacOS on the Apple Network Server 2.0 ROMs</a></strong> — <code>mac</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://noahclements.com/Wahoo-Bolt-Hidden-Debug-Mode/">How a Broken Bike Sync Led Me to Reverse Engineering My Wahoo's Hidden Debug Mode</a></strong> — <code>reversing</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://www.projets-libres.org/podcast/s4e16-linux-dans-ton-smartphone/">[Podcast Projets Libres] Linux dans ton smartphone : où en est-on ?</a></strong> — <code>linux</code> — <em>Journal du Hacker</em> — [30 avr.]</p>
+</li>
+<li>
+<p><strong><a href="https://doc.huc.fr.eu.org/fr/sys/debian/rmadison/">rmadison, l'outil CLI pour interroger le dépôt des paquets de Debian</a></strong> — <code>debian</code> — <em>Journal du Hacker</em> — [30 avr.]</p>
+</li>
+<li>
+<p><strong><a href="https://networkpulse.fr/types-de-vlan/">Types de VLAN : Le guide complet pour segmenter votre réseau</a></strong> — <code>réseau</code> — <em>Journal du Hacker</em> — [03 mai]</p>
+</li>
+</ul>
+<h3 id="sauvegarde-ops">Sauvegarde &amp; Ops</h3>
+<ul>
+<li>
+<p><strong><a href="https://shadoware.org/post/woodstock_v2">Woodstock Backup v2.0.0 - La réécriture complète en Rust</a></strong> — <code>sauvegarde</code> — <em>Journal du Hacker</em> — [01 mai]<br />
+  Réécriture complète en Rust d'un logiciel de sauvegarde multi-machines et serveurs développé initialement il y a plusieurs années.</p>
+</li>
+<li>
+<p><strong><a href="https://maxdetech.fr/proxmox-backup-server-vm-lxc/">Proxmox Backup Server : sauvegarder ses VMs auto</a></strong> — <code>sauvegarde</code> — <em>Journal du Hacker</em> — [30 avr.]</p>
+</li>
+<li>
+<p><strong><a href="https://www.it-connect.fr/proxmox-backup-server-4-2-est-disponible-voici-les-nouveautes-principales/">Proxmox Backup Server 4.2 est disponible : voici les nouveautés principales</a></strong> — <code>sauvegarde</code> — <em>Journal du Hacker</em> — [30 avr.]</p>
+</li>
+</ul>
+<h3 id="nhs-goes-to-war-against-open-source">NHS Goes To War Against Open Source</h3>
+<ul>
+<li><strong><a href="https://shkspr.mobi/blog/2026/05/nhs-goes-to-war-against-open-source/">NHS Goes To War Against Open Source</a></strong> — <code>security</code> — <em>Lobste.rs</em> — [02 mai]</li>
+</ul>
+<h3 id="nethack-divers">NetHack &amp; Divers</h3>
+<ul>
+<li>
+<p><strong><a href="https://nethack.org/v500/release.html">NetHack 5.0.0</a></strong> — <code>release</code> — <em>Lobste.rs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://microblog.thomascannon.me/2026/05/03/blue-ridge-ruby.html">Blue Ridge Ruby 2026</a></strong> — <code>ruby</code> — <em>Lobste.rs</em> — [03 mai]</p>
+</li>
+</ul>
+<h3 id="hacker-news-daily">Hacker News Daily</h3>
+<ul>
+<li>
+<p><strong><a href="https://www.daemonology.net/hn-daily/2026-05-03.html">Daily Hacker News for 2026-05-03</a></strong> — <em>Hacker News</em> — [04 mai]<br />
+  Top articles du 3 mai 2026 : Dav2d, Do_not_track, et autres sujets hautement votés.</p>
+</li>
+<li>
+<p><strong><a href="https://www.daemonology.net/hn-daily/2026-05-02.html">Daily Hacker News for 2026-05-02</a></strong> — <em>Hacker News</em> — [03 mai]<br />
+  Top articles du 2 mai 2026 : Artemis II Photo Timeline et autres sujets hautement votés.</p>
+</li>
+<li>
+<p><strong><a href="https://www.daemonology.net/hn-daily/2026-05-01.html">Daily Hacker News for 2026-05-01</a></strong> — <em>Hacker News</em> — [02 mai]<br />
+  Top articles du 1er mai 2026 : Opus 4.7, "Who owns the code Claude writes?" et autres sujets.</p>
+</li>
+<li>
+<p><strong><a href="https://www.daemonology.net/hn-daily/2026-04-30.html">Daily Hacker News for 2026-04-30</a></strong> — <em>Hacker News</em> — [01 mai]<br />
+  Top articles du 30 avril 2026 : sortie officielle Noctua et autres sujets hautement votés.</p>
+</li>
+<li>
+<p><strong><a href="https://www.daemonology.net/hn-daily/2026-04-29.html">Daily Hacker News for 2026-04-29</a></strong> — <em>Hacker News</em> — [30 avr.]<br />
+  Top articles du 29 avril 2026 sélectionnés par la communauté Hacker News.</p>
+</li>
+</ul>
+<hr />
+</section><section class="card"><h2 id="securite">Sécurité</h2>
+<h3 id="cyber-actualites-incidents">Cyber — Actualités &amp; Incidents</h3>
+<ul>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/05/cisa-adds-actively-exploited-linux-root.html">CISA Adds Actively Exploited Linux Root Access Bug CVE-2026-31431 to KEV</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [03 mai]<br />
+  La CISA a ajouté la faille d'élévation de privilèges "Copy Fail" affectant plusieurs distributions Linux majeures à son catalogue des vulnérabilités exploitées activement.</p>
+</li>
+<li>
+<p><strong><a href="https://loud-technology.com/insight/copy-fail-cve-2026-31431-faille-kernel-linux/">Copy Fail (CVE-2026-31431) : détecter, corriger, comprendre</a></strong> — <code>sécurité</code> — <em>Journal du Hacker</em> — [30 avr.]</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/04/new-linux-copy-fail-vulnerability.html">New Linux 'Copy Fail' Vulnerability Enables Root Access on Major Distributions</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [30 avr.]<br />
+  Détails d'une faille LPE Linux permettant à un utilisateur local non privilégié d'obtenir un accès root sur les principales distributions.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/05/trellix-confirms-source-code-breach.html">Trellix Confirms Source Code Breach With Unauthorized Repository Access</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [02 mai]<br />
+  La société de cybersécurité Trellix annonce qu'une fraction de son code source a été exfiltrée lors d'un accès non autorisé à ses dépôts.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/05/30000-facebook-accounts-hacked-via.html">30,000 Facebook Accounts Hacked via Google AppSheet Phishing Campaign</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [01 mai]<br />
+  Une opération liée au Vietnam utilise Google AppSheet comme relai de phishing pour distribuer des e-mails malveillants ciblant des comptes Facebook.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/05/cybercrime-groups-using-vishing-and-sso.html">Cybercrime Groups Using Vishing and SSO Abuse in Rapid SaaS Extortion Attacks</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [01 mai]<br />
+  Des groupes cybercriminels mènent des attaques d'extorsion SaaS ultra-rapides en combinant vishing et abus de SSO.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/05/china-linked-hackers-target-asian.html">China-Linked Hackers Target Asian Governments, NATO State, Journalists, and Activists</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [01 mai]<br />
+  Nouvelle campagne d'espionnage alignée avec la Chine ciblant les gouvernements et secteurs de défense en Asie du Sud, de l'Est et du Sud-Est.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/05/two-cybersecurity-professionals-get-4.html">Two Cybersecurity Professionals Get 4-Year Sentences in BlackCat Ransomware Attacks</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [01 mai]<br />
+  Le DOJ américain annonce la condamnation de deux professionnels de la cybersécurité à 4 ans de prison chacun pour leur rôle dans des attaques BlackCat.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/05/poisoned-ruby-gems-and-go-modules.html">Poisoned Ruby Gems and Go Modules Exploit CI Pipelines for Credential Theft</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [01 mai]<br />
+  Une nouvelle campagne d'attaque supply chain utilise des paquets "dormants" pour pousser ultérieurement des charges malveillantes volant des identifiants via les pipelines CI.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/04/pytorch-lightning-compromised-in-pypi.html">PyTorch Lightning and Intercom-client Hit in Supply Chain Attacks to Steal Credentials</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [30 avr.]<br />
+  Des acteurs malveillants ont compromis le populaire paquet Python Lightning sur PyPI pour y injecter des versions malveillantes.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/04/threatsday-bulletin-sms-blaster-busts.html">ThreatsDay Bulletin: SMS Blaster Busts, OpenEMR Flaws, 600K Roblox Hacks and 25 More Stories</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [30 avr.]<br />
+  Bulletin hebdomadaire : fausses tours cellulaires pour SMS frauduleux, failles OpenEMR, 600 000 comptes Roblox compromis et plus.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/04/new-python-backdoor-uses-tunneling.html">New Python Backdoor Uses Tunneling Service to Steal Browser and Cloud Credentials</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [30 avr.]<br />
+  Détails du framework backdoor Python DEEP#DOOR utilisant un service de tunneling pour exfiltrer identifiants navigateurs et cloud.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/04/etherrat-distribution-spoofing.html">EtherRAT Distribution Spoofing Administrative Tools via GitHub Facades</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [30 avr.]<br />
+  Campagne malveillante haute-résilience identifiée en mars 2026 distribuant EtherRAT via de faux dépôts GitHub imitant des outils d'administration.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/04/google-fixes-cvss-10-gemini-cli-ci-rce.html">Google Fixes CVSS 10 Gemini CLI CI RCE and Cursor Flaws Enable Code Execution</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [30 avr.]<br />
+  Google corrige une faille maximale (CVSS 10) d'exécution de code arbitraire dans le package npm <code>@google/gemini-cli</code> et ses GitHub Actions.</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/05/top-five-sales-challenges-costing-msps.html">Top Five Sales Challenges Costing MSPs Cybersecurity Revenue</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [01 mai]<br />
+  Analyse des cinq obstacles commerciaux qui freinent les MSP dans la vente de services de cybersécurité sur un marché en forte croissance.</p>
+</li>
+<li>
+<p><strong><a href="https://newsletter.erreur403.fr/p/erreur-403-74-vulnerabilite-critique-cpanel-exploitee-et-portail-ants-ferme">Actualité Cyber de la semaine du 26/04/2026</a></strong> — <code>sécurité</code> — <em>Journal du Hacker</em> — [30 avr.]<br />
+  Vulnérabilité critique cPanel exploitée, maintenance du portail ANTS, fuites en série dans le secteur public français (ANFR, ASP, Parcoursup).</p>
+</li>
+</ul>
+<h3 id="cert-fr-avis-de-securite-30-avril-2026">CERT-FR — Avis de sécurité (30 avril 2026)</h3>
+<ul>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0515/">Multiples vulnérabilités dans MISP (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Élévation de privilèges et injection SQL dans MISP.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0516/">Vulnérabilité dans les produits Netgate (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Injection de code indirecte à distance (XSS) dans les produits Netgate.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0517/">Multiples vulnérabilités dans les produits SonicWall (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Déni de service à distance dans les produits SonicWall.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0518/">Multiples vulnérabilités dans Wireshark (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Exécution de code arbitraire à distance via Wireshark.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0519/">Multiples vulnérabilités dans Microsoft Azure Linux (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Problème de sécurité non spécifié dans Microsoft Azure Linux.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0520/">Multiples vulnérabilités dans le noyau Linux de SUSE (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Élévation de privilèges dans le noyau Linux SUSE.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0521/">Multiples vulnérabilités dans le noyau Linux de Red Hat (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Exécution de code arbitraire et élévation de privilèges dans le noyau Red Hat.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0522/">Multiples vulnérabilités dans le noyau Linux d'Ubuntu (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Élévation de privilèges dans le noyau Linux Ubuntu.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0523/">Multiples vulnérabilités dans les produits IBM (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Exécution de code arbitraire et autres failles dans les produits IBM.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0524/">Multiples vulnérabilités dans Exim (30 avril 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [30 avr.]<br />
+  Déni de service à distance et atteinte à la confidentialité dans Exim.</p>
+</li>
+</ul>
+<h3 id="cve-recentes-nvd">CVE Récentes (NVD)</h3>
+<ul>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7719">CVE-2026-7719 — Totolink WA300 POST Request cstecgi.cgi loginauth buffer overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]<br />
+  Débordement de tampon dans le handler loginauth du firmware Totolink WA300.</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7717">CVE-2026-7717 — Totolink WA300 POST Request cstecgi.cgi UploadCustomModule buffer overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7372">CVE-2026-7372 — GeoVision GV-VMS V20 WebCam Server Login stack overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]<br />
+  Stack overflow dans le serveur WebCam de GeoVision GV-VMS V20.</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7161">CVE-2026-7161 — GeoVision GV-IP Device Utility insufficient encryption</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]<br />
+  Chiffrement insuffisant dans l'utilitaire d'authentification des appareils GeoVision GV-IP.</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-42370">CVE-2026-42370 — GeoVision GV-VMS V20 WebCam Server Login stack overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-42369">CVE-2026-42369 — GeoVision GV-VMS V20 WebCam Server stack overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]<br />
+  Logiciel de vidéosurveillance GV-VMS V20 affecté par un stack overflow permettant l'exécution de code.</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-42368">CVE-2026-42368 — GeoVision LPC2011/LPC2211 Web Interface privilege escalation</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-42365">CVE-2026-42365 — GeoVision LPC2011/LPC2211 guessable session cookie</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-42364">CVE-2026-42364 — GeoVision LPC2011/LPC2211 DdnsSetting.cgi OS command injection</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [04 mai]<br />
+  Injection de commandes OS dans le handler DdnsSetting.cgi des caméras GeoVision LPC2011/LPC2211.</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7685">CVE-2026-7685 — Edimax BR-6208AC setWAN buffer overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7684">CVE-2026-7684 — Edimax BR-6428nC setWAN buffer overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7675">CVE-2026-7675 — Shenzhen Libituo LBT-T300-HW1 apply.cgi start_lan buffer overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7674">CVE-2026-7674 — Shenzhen Libituo LBT-T300-HW1 start_single_service buffer overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [03 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-2554">CVE-2026-2554 — WCFM Frontend Manager for WooCommerce Insecure Direct Object Reference to Arbitrary User Deletion</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]<br />
+  IDOR permettant la suppression arbitraire d'utilisateurs dans WCFM Frontend Manager for WooCommerce ≤ 6.7.25.</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7491">CVE-2026-7491 — Zyosoft School App Insecure Direct Object Reference</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7489">CVE-2026-7489 — Sunnet CTMS SQL Injection</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7607">CVE-2026-7607 — TRENDnet TEW-821DAP Firmware auto_update_firmware buffer overflow</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-2052">CVE-2026-2052 — Widget Options ≤ 4.2.2 Authenticated Remote Code Execution via Display Logic</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]<br />
+  RCE authentifié (Contributor+) dans le plugin WordPress Widget Options via la logique d'affichage.</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7647">CVE-2026-7647 — Profile Builder Pro ≤ 3.14.5 Unauthenticated PHP Object Injection</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7641">CVE-2026-7641 — Import and export users and customers ≤ 2.0.8 Privilege Escalation</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-7458">CVE-2026-7458 — User Verification by PickPlugins ≤ 2.0.46 Authentication Bypass via OTP REST API</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-6963">CVE-2026-6963 — WP Mail Gateway ≤ 1.8 Missing Authorization to SMTP Configuration Modification</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-4882">CVE-2026-4882 — User Registration Advanced Fields ≤ 1.6.20 Unauthenticated Arbitrary File Upload</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [02 mai]</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-42786">CVE-2026-42786 — WebSocket fragmented message reassembly unbounded in bandit</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [01 mai]<br />
+  Allocation de ressources sans limite lors du réassemblage de messages WebSocket fragmentés dans bandit.</p>
+</li>
+<li>
+<p><strong><a href="https://cvefeed.io/vuln/detail/CVE-2026-39804">CVE-2026-39804 — WebSocket permessage-deflate inflate has no output-size cap in bandit</a></strong> — <code>sécurité/cve</code> — <em>NVD Recent CVEs</em> — [01 mai]</p>
+</li>
+</ul>
+<hr />
+</section><footer class="sources"><h3 id="sources-consultees">Sources consultées</h3>
+<ul>
+<li><a href="https://www.journalduhacker.net">Journal du Hacker</a> — Agrégateur communautaire de news tech francophones</li>
+<li><a href="https://www.silicon.fr">Silicon.fr</a> — IT et digital pour les décideurs - cloud, DevOps, IA</li>
+<li><a href="https://www.technologyreview.com">MIT Technology Review IA</a> — Analyses IA du MIT Technology Review</li>
+<li><a href="https://news.ycombinator.com">Hacker News</a> — Top 5 stories per day from Hacker News Daily</li>
+<li><a href="https://lobste.rs">Lobste.rs</a> — Curated tech links voted on by the community</li>
+<li><a href="https://dev.to">DEV Community</a> — Articles de développeurs, retours d'expérience et tutoriels</li>
+<li><a href="https://thehackernews.com">The Hacker News</a> — Actualités cybersécurité et vulnérabilités</li>
+<li><a href="https://www.cert.ssi.gouv.fr">CERT-FR Avis</a> — Avis de sécurité ANSSI - mises à jour recommandées</li>
+<li><a href="https://cvefeed.io">NVD Recent CVEs</a> — CVE récentes (NVD a retiré ses flux RSS, alternative cvefeed.io)</li>
+</ul></footer>
+</div></body></html>

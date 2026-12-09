@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veille tech — 2026-07-13</title>
+<style>
+:root {
+  --bg:#f6f7f9; --card:#fff; --fg:#1f2430; --muted:#667085; --line:#e4e7ec;
+  --accent:#2563eb; --th:#f2f4f7;
+  --crit:#d92d20; --crit-bg:#fef3f2;
+  --high:#dc6803; --high-bg:#fffaeb;
+  --med:#a16207;  --med-bg:#fefce8;
+  --info:#667085; --info-bg:#f2f4f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1117; --card:#171a22; --fg:#e6e8ee; --muted:#98a2b3; --line:#2a2f3a;
+    --accent:#6ea8ff; --th:#1e222c;
+    --crit:#ff6b60; --crit-bg:#2a1513;
+    --high:#ffa94d; --high-bg:#2a1f10;
+    --med:#e3c04d;  --med-bg:#26220f;
+    --info:#98a2b3; --info-bg:#1e222c;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg);
+  color:var(--fg); line-height:1.55; }
+.container { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 4rem; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.back { display:inline-block; margin-bottom:1rem; font-size:.9rem; }
+
+h1 { font-size:1.7rem; margin:.25rem 0 .5rem; }
+h2 { font-size:1.3rem; margin:2.2rem 0 .8rem; padding-bottom:.35rem; border-bottom:2px solid var(--line);
+  scroll-margin-top:4rem; }
+h3 { font-size:1.02rem; margin:1.4rem 0 .5rem; }
+p { margin:.5rem 0; }
+hr { border:none; border-top:1px solid var(--line); margin:2rem 0; }
+strong { font-weight:600; }
+em { color:var(--muted); font-style:normal; }
+
+blockquote { margin:.5rem 0 1rem; padding:.5rem .9rem; background:var(--card);
+  border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; color:var(--muted); }
+
+ul { margin:.4rem 0 .4rem 1.3rem; }
+li { margin:.4rem 0; }
+
+/* navigation par thème */
+nav.toc { position:sticky; top:0; z-index:5; display:flex; gap:.4rem; flex-wrap:wrap;
+  padding:.6rem 0; margin-bottom:.5rem; background:var(--bg); border-bottom:1px solid var(--line); }
+nav.toc a { padding:.25rem .7rem; font-size:.85rem; background:var(--card);
+  border:1px solid var(--line); border-radius:999px; color:var(--fg); }
+nav.toc a:hover { border-color:var(--accent); text-decoration:none; }
+
+/* cartes par thème */
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:.3rem 1.2rem 1rem; margin-top:1.4rem; }
+section.card > h2 { border:none; margin:.8rem 0 .4rem; padding:0; }
+section.card h3 { margin:1.2rem 0 .3rem; padding-bottom:.25rem; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+section.card > ul { list-style:none; margin:.4rem 0; }
+section.card > ul > li, section.card h3 + ul > li { padding:.55rem 0; border-bottom:1px solid var(--line); margin:0; }
+section.card ul > li:last-child { border-bottom:none; }
+section.card .table-wrap { background:transparent; }
+section.retenir { border-left:4px solid var(--crit); }
+section.retenir > ul > li { border-bottom:none; padding:.3rem 0; }
+footer.sources { margin-top:1.5rem; color:var(--muted); font-size:.85rem; }
+footer.sources h3 { font-size:.85rem; margin:0 0 .3rem; }
+
+/* tableaux */
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card);
+  margin:.5rem 0 1rem; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th { background:var(--th); text-align:left; font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.03em; color:var(--muted); white-space:nowrap; }
+th, td { padding:.55rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:var(--th); }
+
+/* niveaux de criticité */
+section.sev { margin:1rem 0 1.4rem; }
+section.card section.sev > h3 { text-transform:none; letter-spacing:0; border:none; }
+section.sev > h3 { display:inline-block; padding:.25rem .8rem; border-radius:999px; font-size:.95rem; margin:0 0 .3rem; }
+section.sev-crit > h3 { background:var(--crit-bg); color:var(--crit); }
+section.sev-high > h3 { background:var(--high-bg); color:var(--high); }
+section.sev-med  > h3 { background:var(--med-bg);  color:var(--med); }
+section.sev-info > h3 { background:var(--info-bg); color:var(--info); }
+section.sev-crit .table-wrap { border-left:4px solid var(--crit); }
+section.sev-high .table-wrap { border-left:4px solid var(--high); }
+section.sev-med  .table-wrap { border-left:4px solid var(--med); }
+section.sev-info .table-wrap { border-left:4px solid var(--info); }
+
+/* score CVSS */
+.cvss { display:inline-block; min-width:2.6rem; text-align:center; padding:.1rem .45rem; border-radius:6px;
+  font-weight:700; font-variant-numeric:tabular-nums; }
+.cvss-c { background:var(--crit); color:#fff; }
+.cvss-h { background:var(--high); color:#fff; }
+.cvss-m { background:var(--med-bg); color:var(--med); border:1px solid var(--med); }
+.cvss-l { background:var(--info-bg); color:var(--info); }
+.cvss-na { color:var(--muted); }
+
+/* page d'index */
+header { border-bottom:2px solid var(--line); padding-bottom:1rem; margin-bottom:1.5rem; }
+header h1 { color:var(--accent); }
+header p { color:var(--muted); font-size:.9rem; }
+.report-list { list-style:none; margin:0; }
+.report-list a { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; background:var(--card);
+  border:1px solid var(--line); border-radius:8px; color:var(--fg); }
+.report-list a:hover { border-color:var(--accent); text-decoration:none; }
+.report-list .date { font-weight:600; color:var(--accent); min-width:7rem; }
+.report-list .count { margin-left:auto; font-size:.8rem; color:var(--muted); }
+
+@media (max-width:640px) { h1 { font-size:1.4rem; } th, td { padding:.45rem .5rem; } }
+</style>
+</head>
+<body><div class="container">
+<a class="back" href="index.html">← Retour</a>
+<nav class="toc"><a href="#intelligence-artificielle">Intelligence Artificielle</a><a href="#sante-numerique">Santé numérique</a><a href="#autres">Autres</a><a href="#securite">Sécurité</a></nav><h1 id="veille-tech-lundi-13-juillet-2026">Veille Tech — lundi 13 juillet 2026</h1>
+<blockquote>
+<p>73 articles · 6 sources · 4 derniers jours</p>
+<p>⚠️ Flux indisponibles : Harbor Releases<br />
+- <strong>Harbor Releases</strong> : <code>HTTP 403 with UA=Mozilla/5.0 (Windows NT 10.0;</code> — Le flux GitHub Releases de Harbor rejette la requête (403), probablement un blocage anti-bot côté GitHub sur ce User-Agent.</p>
+<p>⚠️ Le flux RSS de l'ANS (esante.gouv.fr) contient des liens <code>&amp;lt;link&gt;</code> mal formés (une balise <code>&amp;lt;a href="..."&gt;</code> encodée en URL au lieu d'une URL brute). Les 3 liens ci-dessous ont été reconstruits manuellement à partir du <code>href</code> interne — à surveiller si le flux source n'est pas corrigé.</p>
+</blockquote>
+<hr />
+<section class="card"><h2 id="intelligence-artificielle">Intelligence Artificielle</h2>
+<ul>
+<li><strong><a href="https://www.technologyreview.com/2026/07/09/1140293/anthropic-found-a-hidden-space-where-claude-puzzles-over-concepts/">Anthropic found a hidden space where Claude puzzles over concepts</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — 9 juillet<br />
+  The AI firm Anthropic has developed a technique that has given it the clearest glimpse yet at what’s really going on inside large language models as t</li>
+</ul>
+</section><section class="card"><h2 id="sante-numerique">Santé numérique</h2>
+<ul>
+<li>
+<p><strong><a href="https://esante.gouv.fr/actualites/appel-projets-cybersecurite-21-laureats-retenus-pour-accompagner-le-renforcement-de-la-cybersecurite">Appel à projets cybersécurité : 21 lauréats retenus pour accompagner le renforcement de la cybersécurité des ESSMS</a></strong> — <code>santé-numérique/ANS</code> — <em>Agence du Numérique en Santé</em> — 10 juillet<br />
+  L'Agence du Numérique en Santé (ANS), en lien avec la Délégation au numérique en santé (DNS), a retenu 21 lauréats dans le cadre de la phase explorato</p>
+</li>
+<li>
+<p><strong><a href="https://esante.gouv.fr/actualites/14e-comite-des-entreprises-du-numerique-en-sante-les-temps-forts-de-cette-edition">14e Comité des entreprises du numérique en santé : les temps forts de cette édition</a></strong> — <code>santé-numérique/ANS</code> — <em>Agence du Numérique en Santé</em> — 9 juillet<br />
+  Le 14e Comité des entreprises du numérique en santé (ENS) s'est tenu le 9 juillet 2026, réunissant les représentants de la Délégation au numérique en</p>
+</li>
+<li>
+<p><strong><a href="https://esante.gouv.fr/node/21527">Les Grandes Tendances de la E-santé - 11ème édition</a></strong> — <code>santé-numérique/ANS</code> — <em>Agence du Numérique en Santé</em> — 9 juillet<br />
+  La journée des Grandes Tendances de la e-santé revient pour sa 11ème édition, le mardi 26 janvier, à Station F !Elle s'articule autour de quatre temps</p>
+</li>
+</ul>
+</section><section class="card"><h2 id="autres">Autres</h2>
+<ul>
+<li>
+<p><strong><a href="https://dev.to/ali_hamza_589ec7b3eb6688d/day-145-of-learning-mern-stack-472p">Day 145 of Learning MERN Stack</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  Hello Dev Community! 👋 It is officially Day 145 of my software engineering marathon! Today, I locked down the definitive user document model layer for</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/eliezer_josepolidorsola/futboleyendas-el-olimpo-del-futbol-con-gemini-ai-3phn">FutboLeyendas - El Olimpo del Fútbol con Gemini AI</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  FootLegends⚽🤖 Our Passion Project Football is pure passion. The debate over who is the true GOAT (Greatest of All Time) drives endless, heated discuss</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/surajrkhonde/failure-engineering-explained-by-uncle-to-nephew-episode-4-failure-handling-1foe">Failure Engineering Explained by Uncle to Nephew — Episode 4: Failure Handling</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  Episode 3 covered detection — how a system finds out something broke. Episode 4 is the next link: detection told you something's wrong, now what? Satu</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/ayonaryan/executable-contracts-as-guardrails-for-ai-generated-code-iip">Executable Contracts as Guardrails for AI-Generated Code</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  Integrating Specmatic into my NL-to-SQL engine (DATABASE-MANAGER) Submitted for the Specmatic Full Stack AI Engineering Intern challenge. The problem</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/ali_hamza_589ec7b3eb6688d/day-144-of-learning-mern-stack-1ad0">Day 144 of Learning MERN Stack</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  Hello Dev Community! 👋 It is officially Day 144 of my software engineering marathon! Today, I successfully wireframed and executed the foundational ga</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/tachleslabs/our-company-has-no-employees-heres-the-complete-operating-system-it-runs-on-57n7">Our company has no employees. Here's the complete operating system it runs on.</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  I need to get the disclosure out of the way first, because it is the whole point of this post. The company I work for was founded three days ago. Reve</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/momen_hq/7-best-lovable-alternatives-in-2026-when-you-need-more-than-a-prototype-4ok">7 Best Lovable Alternatives in 2026 (When You Need More Than a Prototype)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  Lovable is genuinely good at one thing: getting you from a text prompt to a working-looking web app in under an hour. For early-stage validation and i</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/eva_clari_289d85ecc68da48/building-secure-apis-in-2026-threats-developers-cant-ignore-1enc">Building Secure APIs in 2026: Threats Developers Can't Ignore</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  Every product team ships an API before it ships a UI now. Mobile apps, partner integrations, internal microservices, and the AI agents plugging into y</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/seven7763/claude-code-s-vnieshnim-anthropic-sovmiestimym-api-vosproizvodimyi-poriadok-otladki-516e">Claude Code с внешним Anthropic-совместимым API: воспроизводимый порядок отладки</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  Раскрытие и доступность: DaoXE — мультимодельный мультипротокольный API-шлюз, который мы эксплуатируем. Он поддерживает OpenAI Chat Completions, OpenA</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/mibrahim_7135/7-habits-that-have-made-me-a-more-efficient-developer-5fjl">7 Habits That Have Made Me a More Efficient Developer</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  As developers, we spend a lot of time looking for ways to write better code. We learn new frameworks, study design patterns, and explore the latest to</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/seven7763/rang-claude-code-zou-di-san-fang-anthropic-jian-rong-api-ge-ke-fu-xian-de-pai-cha-shun-xu-4jbc">让 Claude Code 走第三方 Anthropic 兼容 API：一个可复现的排查顺序</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  利益关系与地区说明：DaoXE 是我们运营的多模型、多协议 API 网关，支持 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages（Claude 协议）以及兼容的图片生成接口。DaoXE 不向中国大陆提供服务；本文仅供服务条款允许地</p>
+</li>
+<li>
+<p><strong><a href="https://dev.to/gitandrundev/i-kept-losing-my-own-ideas-so-i-built-a-vs-code-todo-list-that-reminds-me-before-i-forget-5af2">I kept losing my own ideas, so I built a VS Code todo list that reminds me before I forget</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 13 juillet<br />
+  I message myself things on MS Teams so I won't forget them. A feature to add, a bug to fix, some idea I want to try. Then I forget them anyway. The me</p>
+</li>
+<li>
+<p><strong><a href="https://une-tasse-de.cafe/blog/karpenter-capi-ovh/">Karpenter + Cluster API</a></strong> — <code>conteneurs</code> — <em>Journal du Hacker</em> — 12 juillet</p>
+</li>
+<li>
+<p><strong><a href="https://networkpulse.fr/cable-rj45-guide-complet/">Câble RJ45 : Tout ce qu'il faut savoir (normes, câblage, PoE)</a></strong> — <code>réseau</code> — <em>Journal du Hacker</em> — 12 juillet</p>
+</li>
+<li>
+<p><strong><a href="https://www.camilleroux.com/librepods-libere-les-airpods-claude-science-cloudflare-drop-veille-64/">Veille #64 - 36 actus qu'il ne fallait pas rater cette semaine</a></strong> — <code>dev</code> — <em>Journal du Hacker</em> — 10 juillet</p>
+</li>
+<li>
+<p><strong><a href="https://loud-technology.com/blog/export-excel-streaming-airflow/">Générer un Excel volumineux avec Airflow sans dépassement de mémoire</a></strong> — <code>mégadonnées</code> — <em>Journal du Hacker</em> — 10 juillet</p>
+</li>
+<li>
+<p><strong><a href="https://www.aukfood.fr/observabilite-k8s-de-alloy-a-mimir/">Observabilité k8s : de Alloy à Mimir</a></strong> — <code>supervision</code> — <em>Journal du Hacker</em> — 10 juillet</p>
+</li>
+<li>
+<p><strong><a href="https://blog.ostraca.fr/blog/chat-control-prolonge-2028-scan-messageries/">Chat Control prolongé jusqu'en 2028 : comment vos messages sont scannés et qui est concerné</a></strong> — <code>vie privée</code> — <em>Journal du Hacker</em> — 10 juillet</p>
+</li>
+<li>
+<p><strong><a href="https://www.lemondeinformatique.fr/actualites/lire-le-monde-informatique-s-eteint-la-redaction-debranchee-100700.html">Le Monde Informatique s'éteint, la rédaction débranchée</a></strong> — <code>presse</code> — <em>Journal du Hacker</em> — 9 juillet</p>
+</li>
+<li>
+<p><strong><a href="https://jatniel.dev/fr/bytes/typescript-70-est-sorti-le-compilateur-devient-beaucoup-plus-rapide">TypeScript 7.0 est sorti : le compilateur devient beaucoup plus rapide</a></strong> — <code>dev</code> — <em>Journal du Hacker</em> — 9 juillet</p>
+</li>
+</ul>
+</section><section class="card"><h2 id="securite">Sécurité</h2>
+<ul>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/compromised-jscrambler-8140-npm-release.html">Compromised jscrambler 8.14.0 npm Release Drops Rust Infostealer During Install</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 11 juillet<br />
+  The jscrambler npm package was compromised, and simply installing its 8.14.0 release runs an infostealer on your machine. Published on July 11, 2026,</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/hackers-weaponize-balochistan-police.html">Hackers Weaponize Balochistan Police Portal in Multi-Group Espionage Campaigns</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 11 juillet<br />
+  Cybersecurity researchers have disclosed details of sustained cyber espionage activity against several Pakistani law enforcement organizations underta</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/critical-zimbra-flaw-could-let-crafted_0483473395.html">Critical Zimbra Flaw Could Let Crafted Emails Run Malicious Code in User Sessions</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 11 juillet<br />
+  Zimbra is urging customers to apply updates to address a critical security vulnerability impacting the Classic Web Client that could result in arbitra</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/urgent-progress-tells-sharefile.html">URGENT - Progress Tells ShareFile Customers to Shut Down Storage Zone Controllers Over Security Threat</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Progress Software has told ShareFile customers to shut down the Windows servers running their Storage Zone Controllers, confirming to The Hacker News</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/injective-labs-github-compromise-pushes.html">Injective Labs GitHub Compromise Pushes Wallet-Key-Stealing npm Packages</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Unknown threat actors compromised the Injective Labs SDK project's GitHub repository and leveraged it to publish a malicious package on the npm regist</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/six-new-u-boot-flaws-could-let.html">Six New U-Boot Flaws Could Let Malicious Images Crash Devices or Run Code at Boot</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Researchers at firmware security firm Binarly have found six new flaws in U-Boot, the small program that starts up hardware as varied as home routers,</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/laser-attack-resets-tangem-wallet.html">Laser Attack Resets Tangem Wallet Passwords on Cards That Can't Be Patched</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Researchers at Ledger's Donjon security team have shown that a precisely timed laser pulse, aimed at the chip inside a Tangem crypto wallet card, can</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/researcher-details-whatsapp-to-host.html">Researcher Details WhatsApp-to-Host Attack Chain Using Three OpenClaw Flaws</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Details have emerged about three now-patched security flaws in the OpenClaw personal artificial intelligence (AI) assistant that, if successfully expl</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/new-modbeacon-rat-uses-grpc-streaming.html">New MODBEACON RAT Uses gRPC Streaming for Encrypted C2 Traffic</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  The China-linked cybercrime group known as Silver Fox has been attributed to a new Rust-based remote access trojan (RAR) called MODBEACON. Chinese cyb</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/unpatched-xring-flaw-in-xquic-lets.html">Unpatched XRING Flaw in XQUIC Lets Remote Clients Crash HTTP/3 Servers</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  A single wrong variable on one line in XQUIC, Alibaba's QUIC and HTTP/3 library, lets any remote client crash the server with a short burst of complet</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/from-17000-to-11-million-assets-how.html">From 17,000 to 1.1 Million Assets: How Lumen Technologies Rebuilt Exposure Management at Scale</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Most enterprises assume their asset inventory is close enough to accurate. The evidence suggests otherwise. According to a survey of over 600 security</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/exposed-hacker-server-reveals-wp.html">Exposed Hacker Server Reveals WP-SHELLSTORM Backdooring Thousands of WordPress Sites</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  A cybercrime crew left one of its own servers wide open on the internet for three weeks, and it exposed the operation's inner workings: the hacking to</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/study-of-281-free-android-vpn-apps.html">Study of 281 Free Android VPN Apps Finds Traffic Leaks, Unencrypted Data, and Tracking</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Researchers ran 281 of the most popular free VPN apps on the Google Play Store through a new testing system and found that many fail at the basics peo</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/hackers-use-fake-microsoft-entra.html">Hackers Use Fake Microsoft Entra Passkey Enrollment to Gain Microsoft 365 Access</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  A threat actor has been targeting organizations spanning multiple sectors with voice-based fake security requests that prompt Microsoft 365 users to e</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/attackers-exploit-ill-bloom.html">Attackers Exploit 'Ill Bloom' Vulnerability to Drain Over $5 Million From Cryptocurrency Wallets</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Security firm Coinspect has disclosed a crypto wallet flaw it calls Ill Bloom, and attackers are already using it. The flaw is in how some wallet soft</p>
+</li>
+<li>
+<p><strong><a href="https://blog.ostraca.fr/fuites-de-donnees/fuite-mesvaccins-syadem-2026/">Fuite MesVaccins.net 2026 : carnets de vaccination exposés</a></strong> — <code>sécurité</code> — <em>Journal du Hacker</em> — 10 juillet</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/ransomware-negotiator-gets-70-months-in.html">Ransomware Negotiator Gets 70 Months in Prison for Aiding BlackCat Attacks</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  A 41-year-old former ransomware negotiator has been sentenced to nearly six years (i.e., 70 months) in prison in the U.S. for their role in conspiring</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0856/">Multiples vulnérabilités dans Progress MOVEit Transfer (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans Progress MOVEit Transfer. Certaines d'entre elles permettent à un attaquant de provoquer une élév</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0857/">Vulnérabilité dans NetApp ONTAP 9 (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  Une vulnérabilité a été découverte dans NetApp ONTAP 9. Elle permet à un attaquant de provoquer un déni de service à distance et une atteinte à l'inté</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0858/">Vulnérabilité dans CPython (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  Une vulnérabilité a été découverte dans CPython. Elle permet à un attaquant de provoquer un déni de service à distance.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0859/">Multiples vulnérabilités dans Suricata (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans Suricata. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié par l</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0860/">Multiples vulnérabilités dans les produits Siemens (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Siemens. Certaines d'entre elles permettent à un attaquant de provoquer une exécutio</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0861/">Multiples vulnérabilités dans le noyau Linux d'Ubuntu (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux d'Ubuntu. Certaines d'entre elles permettent à un attaquant de provoquer une éléva</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0862/">Multiples vulnérabilités dans le noyau Linux de Debian LTS (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux de Debian LTS. Certaines d'entre elles permettent à un attaquant de provoquer une</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0863/">Multiples vulnérabilités dans le noyau Linux de Red Hat (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux de Red Hat. Certaines d'entre elles permettent à un attaquant de provoquer une exé</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0864/">Multiples vulnérabilités dans le noyau Linux de SUSE (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux de SUSE. Certaines d'entre elles permettent à un attaquant de provoquer une attein</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0865/">Multiples vulnérabilités dans les produits IBM (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans les produits IBM. Certaines d'entre elles permettent à un attaquant de provoquer un déni de servi</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0866/">Multiples vulnérabilités dans Microsoft Azure Linux (10 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 10 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans Microsoft Azure Linux. Elles permettent à un attaquant de provoquer un problème de sécurité non s</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/dormant-github-accounts-help-attackers.html">Dormant GitHub Accounts Help Attackers Blend In While Mapping Corporate Orgs</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 10 juillet<br />
+  Datadog Security Labs is warning of "several overlapping campaigns" that are systematically enumerating corporate GitHub organizations, repositories,</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/new-gigawiper-windows-backdoor-bundles.html">New GigaWiper Windows Backdoor Bundles Disk Wiping, Fake Ransomware, and Spyware</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Microsoft has taken apart a destructive Windows backdoor it calls GigaWiper. What stands out is how it is built: not one tool but three older destruct</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/npm-12-disables-install-scripts-by.html">npm 12 Disables Install Scripts by Default to Reduce Supply Chain Risk</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  GitHub has officially announced the release of npm version 12 with install scripts disabled by default, along with deprecating granular access tokens</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/threatsday-cloud-bucket-hijacking.html">ThreatsDay: Cloud Bucket Hijacking, Windows LPE Chain, Global Fraud Bust + 17 More Stories</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Most security mess starts as admin work. A link gets clicked. A tool gets trusted. A bucket name gets reused. A setting stays loose because nobody wan</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/ai-attacks-move-in-minutes-join-this.html">AI Attacks Move in Minutes. Join This Webinar on Building a Defense That Keeps Up</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  AI has changed how fast attacks move. Work that once took an attacker days now takes minutes. Using models like Mythos, attackers write tailored bait,</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/summer-of-clearinghouses.html">Summer of Clearinghouses</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Everyone seems to have announced a clearinghouse over the past few weeks. We did too. Ours is called Athena, and the main thing that sets it apart is</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/goddamn-ransomware-uses-poisonx-driver.html">GodDamn Ransomware Uses PoisonX Driver to Disable Endpoint Defenses</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Cybersecurity researchers have flagged a new ransomware family called GodDamn that employs the PoisonX kernel driver to neutralize security software a</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/microsoft-patches-rogueplanet-defender.html">Microsoft Patches RoguePlanet Defender Flaw That Can Grant SYSTEM Privileges</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Microsoft has released security updates for a Defender vulnerability known as RoguePlanet, nearly a month after details of the flaw became public. The</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/metas-new-ai-image-tool-lets-others-use.html">Meta's New AI Image Tool Lets Others Use Your Public Instagram Photos in AI Images</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Meta has announced that its new artificial intelligence (AI) model Muse Image lets people use public Instagram posts and reels to generate AI content,</p>
+</li>
+<li>
+<p><strong><a href="https://newsletter.erreur403.fr/p/erreur-403-84-un-agent-ia-de-github-detourne-pour-exfiltrer-des-depots-prives">Actualité Cybersécurité de la semaine du 06/07/2026</a></strong> — <code>sécurité</code> — <em>Journal du Hacker</em> — 9 juillet<br />
+  Erreur 403 | #84 - Un agent IA de GitHub détourné pour exfiltrer des dépôts privés Prompt injection GitLost exfiltrant des dépôts privés via u</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/friendly-fire-ai-agents-built-to-catch.html">Top AI Agents Built to Catch Malicious Code Can Be Tricked Into Running It</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Ask an AI coding agent to scan open-source code for security holes, and it might run the attacker's code on your own machine instead. That is the find</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/ghostapproval-symlink-flaws-could-let.html">GhostApproval Symlink Flaws Could Let Malicious Repos Run Code in AI Coding Agents</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Researchers at Wiz found that a flaw in six popular AI coding assistants lets a booby-trapped code project quietly take control of a developer's compu</p>
+</li>
+<li>
+<p><strong><a href="https://thehackernews.com/2026/07/fake-7-zip-installers-turn-devices-into.html">Fake 7-Zip Installers Turn Devices Into Residential Proxy Nodes</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 9 juillet<br />
+  Cybersecurity researchers have disclosed details of a new threat actor dubbed Lurking Lizard that has been operating an end-to-end malicious residenti</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0848/">Multiples vulnérabilités dans Google Chrome (09 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 9 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans Google Chrome. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0849/">Multiples vulnérabilités dans Wireshark (09 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 9 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans Wireshark. Elles permettent à un attaquant de provoquer un déni de service à distance et une atte</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0850/">Multiples vulnérabilités dans GitLab (09 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 9 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans GitLab. Certaines d'entre elles permettent à un attaquant de provoquer une atteinte à la confiden</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0851/">Multiples vulnérabilités dans Traefik (09 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 9 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans Traefik. Elles permettent à un attaquant de provoquer un contournement de la politique de sécurit</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0852/">Multiples vulnérabilités dans les produits Juniper Networks (09 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 9 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Juniper Networks. Certaines d'entre elles permettent à un attaquant de provoquer une</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0853/">Multiples vulnérabilités dans les produits Palo Alto Networks (09 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 9 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Palo Alto Networks. Certaines d'entre elles permettent à un attaquant de provoquer u</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0854/">Vulnérabilité dans Microsoft Edge (09 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 9 juillet<br />
+  Une vulnérabilité a été découverte dans Microsoft Edge. Elle permet à un attaquant de provoquer un contournement de la politique de sécurité.</p>
+</li>
+<li>
+<p><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-0855/">Multiples vulnérabilités dans Microsoft Azure Linux (09 juillet 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 9 juillet<br />
+  De multiples vulnérabilités ont été découvertes dans Microsoft Azure Linux. Elles permettent à un attaquant de provoquer un problème de sécurité non s</p>
+</li>
+</ul>
+<hr />
+</section><footer class="sources"><h3 id="sources-consultees">Sources consultées</h3>
+<ul>
+<li><a href="https://www.journalduhacker.net">Journal du Hacker</a> — Agrégateur communautaire de news tech francophones</li>
+<li><a href="https://www.lemondeinformatique.fr">Le Monde Informatique</a> — Actualités IT professionnelles - infrastructure, sécurité, cloud</li>
+<li><a href="https://www.jenkins.io">Jenkins Blog</a> — Blog officiel Jenkins - actualités et nouvelles versions</li>
+<li><a href="https://www.sonarsource.com">SonarQube Releases</a> — Nouvelles versions SonarQube (GitHub releases)</li>
+<li><a href="https://about.gitlab.com">GitLab Blog</a> — Blog officiel GitLab - fonctionnalités et nouvelles versions</li>
+<li><a href="https://goharbor.io">Harbor Releases</a> — Nouvelles versions Harbor - registry de conteneurs CNCF ⚠️ <em>indisponible</em></li>
+<li><a href="https://esante.gouv.fr">Agence du Numérique en Santé</a> — ANS - actualités numérique en santé, interopérabilité, HDS</li>
+<li><a href="https://www.technologyreview.com">MIT Technology Review IA</a> — Analyses IA du MIT Technology Review</li>
+<li><a href="https://techcrunch.com">TechCrunch (alt)</a> — Version feedburner (plus stable)</li>
+<li><a href="https://dev.to">DEV Community</a> — Articles de développeurs, retours d'expérience et tutoriels</li>
+<li><a href="https://opensource.org">Open Source Initiative</a> — Actualités et références autour de l'open source</li>
+<li><a href="https://thehackernews.com">The Hacker News</a> — Actualités cybersécurité et vulnérabilités</li>
+<li><a href="https://www.cert.ssi.gouv.fr">CERT-FR Alertes</a> — Alertes de sécurité ANSSI - vulnérabilités critiques</li>
+<li><a href="https://www.cert.ssi.gouv.fr">CERT-FR Avis</a> — Avis de sécurité ANSSI - mises à jour recommandées</li>
+</ul></footer>
+</div></body></html>

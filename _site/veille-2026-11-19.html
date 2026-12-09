@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veille tech — 2026-11-19</title>
+<style>
+:root {
+  --bg:#f6f7f9; --card:#fff; --fg:#1f2430; --muted:#667085; --line:#e4e7ec;
+  --accent:#2563eb; --th:#f2f4f7;
+  --crit:#d92d20; --crit-bg:#fef3f2;
+  --high:#dc6803; --high-bg:#fffaeb;
+  --med:#a16207;  --med-bg:#fefce8;
+  --info:#667085; --info-bg:#f2f4f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1117; --card:#171a22; --fg:#e6e8ee; --muted:#98a2b3; --line:#2a2f3a;
+    --accent:#6ea8ff; --th:#1e222c;
+    --crit:#ff6b60; --crit-bg:#2a1513;
+    --high:#ffa94d; --high-bg:#2a1f10;
+    --med:#e3c04d;  --med-bg:#26220f;
+    --info:#98a2b3; --info-bg:#1e222c;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg);
+  color:var(--fg); line-height:1.55; }
+.container { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 4rem; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.back { display:inline-block; margin-bottom:1rem; font-size:.9rem; }
+
+h1 { font-size:1.7rem; margin:.25rem 0 .5rem; }
+h2 { font-size:1.3rem; margin:2.2rem 0 .8rem; padding-bottom:.35rem; border-bottom:2px solid var(--line);
+  scroll-margin-top:4rem; }
+h3 { font-size:1.02rem; margin:1.4rem 0 .5rem; }
+p { margin:.5rem 0; }
+hr { border:none; border-top:1px solid var(--line); margin:2rem 0; }
+strong { font-weight:600; }
+em { color:var(--muted); font-style:normal; }
+
+blockquote { margin:.5rem 0 1rem; padding:.5rem .9rem; background:var(--card);
+  border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; color:var(--muted); }
+
+ul { margin:.4rem 0 .4rem 1.3rem; }
+li { margin:.4rem 0; }
+
+/* navigation par thème */
+nav.toc { position:sticky; top:0; z-index:5; display:flex; gap:.4rem; flex-wrap:wrap;
+  padding:.6rem 0; margin-bottom:.5rem; background:var(--bg); border-bottom:1px solid var(--line); }
+nav.toc a { padding:.25rem .7rem; font-size:.85rem; background:var(--card);
+  border:1px solid var(--line); border-radius:999px; color:var(--fg); }
+nav.toc a:hover { border-color:var(--accent); text-decoration:none; }
+
+/* cartes par thème */
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:.3rem 1.2rem 1rem; margin-top:1.4rem; }
+section.card > h2 { border:none; margin:.8rem 0 .4rem; padding:0; }
+section.card h3 { margin:1.2rem 0 .3rem; padding-bottom:.25rem; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+section.card > ul { list-style:none; margin:.4rem 0; }
+section.card > ul > li, section.card h3 + ul > li { padding:.55rem 0; border-bottom:1px solid var(--line); margin:0; }
+section.card ul > li:last-child { border-bottom:none; }
+section.card .table-wrap { background:transparent; }
+section.retenir { border-left:4px solid var(--crit); }
+section.retenir > ul > li { border-bottom:none; padding:.3rem 0; }
+footer.sources { margin-top:1.5rem; color:var(--muted); font-size:.85rem; }
+footer.sources h3 { font-size:.85rem; margin:0 0 .3rem; }
+
+/* tableaux */
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card);
+  margin:.5rem 0 1rem; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th { background:var(--th); text-align:left; font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.03em; color:var(--muted); white-space:nowrap; }
+th, td { padding:.55rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:var(--th); }
+
+/* niveaux de criticité */
+section.sev { margin:1rem 0 1.4rem; }
+section.card section.sev > h3 { text-transform:none; letter-spacing:0; border:none; }
+section.sev > h3 { display:inline-block; padding:.25rem .8rem; border-radius:999px; font-size:.95rem; margin:0 0 .3rem; }
+section.sev-crit > h3 { background:var(--crit-bg); color:var(--crit); }
+section.sev-high > h3 { background:var(--high-bg); color:var(--high); }
+section.sev-med  > h3 { background:var(--med-bg);  color:var(--med); }
+section.sev-info > h3 { background:var(--info-bg); color:var(--info); }
+section.sev-crit .table-wrap { border-left:4px solid var(--crit); }
+section.sev-high .table-wrap { border-left:4px solid var(--high); }
+section.sev-med  .table-wrap { border-left:4px solid var(--med); }
+section.sev-info .table-wrap { border-left:4px solid var(--info); }
+
+/* score CVSS */
+.cvss { display:inline-block; min-width:2.6rem; text-align:center; padding:.1rem .45rem; border-radius:6px;
+  font-weight:700; font-variant-numeric:tabular-nums; }
+.cvss-c { background:var(--crit); color:#fff; }
+.cvss-h { background:var(--high); color:#fff; }
+.cvss-m { background:var(--med-bg); color:var(--med); border:1px solid var(--med); }
+.cvss-l { background:var(--info-bg); color:var(--info); }
+.cvss-na { color:var(--muted); }
+
+/* page d'index */
+header { border-bottom:2px solid var(--line); padding-bottom:1rem; margin-bottom:1.5rem; }
+header h1 { color:var(--accent); }
+header p { color:var(--muted); font-size:.9rem; }
+.report-list { list-style:none; margin:0; }
+.report-list a { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; background:var(--card);
+  border:1px solid var(--line); border-radius:8px; color:var(--fg); }
+.report-list a:hover { border-color:var(--accent); text-decoration:none; }
+.report-list .date { font-weight:600; color:var(--accent); min-width:7rem; }
+.report-list .count { margin-left:auto; font-size:.8rem; color:var(--muted); }
+
+@media (max-width:640px) { h1 { font-size:1.4rem; } th, td { padding:.45rem .5rem; } }
+</style>
+</head>
+<body><div class="container">
+<a class="back" href="index.html">← Retour</a>
+<nav class="toc"><a href="#forge-logicielle">Forge logicielle</a><a href="#intelligence-artificielle">Intelligence Artificielle</a><a href="#it-decideurs">IT &amp; Décideurs</a><a href="#autres">Autres</a><a href="#securite">Sécurité</a></nav><h1 id="veille-tech-jeudi-19-novembre-2026">Veille Tech — jeudi 19 novembre 2026</h1>
+<blockquote>
+<p>100 articles · 14 sources · 4 derniers jours</p>
+<p>⚠️ Flux indisponibles : Agence du Numérique en Santé</p>
+<ul>
+<li><code>Agence du Numérique en Santé - HTML response (bot wall?) with UA=Mozilla/5.0 (Windows NT 10.0;</code><br />
+<em>(le site renvoie une page HTML au lieu du flux RSS pour tous les User-Agents testés — probable protection anti-bot / WAF)</em></li>
+</ul>
+</blockquote>
+<section class="card"><h2 id="forge-logicielle">Forge logicielle</h2>
+<ul>
+<li><strong><a href="https://community.sonarsource.com/t/secretless-analysis-for-github-actions-and-gitlab-ci-now-available-in-sonarqube-cloud/191296">Secretless analysis for GitHub Actions and GitLab CI now available in SonarQube Cloud</a></strong> — <code>forge/Sonar</code> — <em>SonarQube Releases</em> — 16/11<br />
+  Hello everyone, We’re excited to announce that secretless analysis is now available in SonarQube Cloud! Until now, analyzing code from GitHub Actions</li>
+<li><strong><a href="https://jenkins.io/changelog//#v2.591">Jenkins 2.591</a></strong> — <code>forge/Jenkins</code> — <em>Jenkins Blog</em> — 16/11<br />
+  Major RFE: Enforce Content Security Policy on the Jenkins UI (available since 2.539) by default. RFE: Support ranged API requests on allBuilds without</li>
+</ul>
+</section><section class="card"><h2 id="intelligence-artificielle">Intelligence Artificielle</h2>
+<ul>
+<li><strong><a href="https://www.technologyreview.com/2026/11/18/1148650/ai-hype-index-ai-is-everywhere/">The AI Hype Index: AI is everywhere</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — 18/11<br />
+  Like a nasty rash, AI seems to spread everywhere. Google crams AI Overviews down your throat even though it costs the company billions of dollars in l</li>
+<li><strong><a href="https://www.technologyreview.com/2026/11/18/1148816/smell-startup-osmo-ai-nose-good-as-humans/">This smell startup says its AI nose is as good as a human’s</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — 18/11<br />
+  In a lab near Newark Airport in New Jersey, a team of around 30 experienced human sniffers are slowly working their way through every odor on Earth. T</li>
+<li><strong><a href="https://www.technologyreview.com/2026/11/17/1148203/research-reports/">Research Reports</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — 17/11<br />
+  To access a report, click on the corresponding image below.</li>
+<li><strong><a href="https://www.technologyreview.com/2026/11/16/1148624/the-open-source-movement-wants-jensen-huang-back/">The open-source movement wants Jensen Huang back</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — 16/11<br />
+  This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. On Friday, a</li>
+<li><strong><a href="https://www.technologyreview.com/2026/11/16/1148565/building-trustworthy-ai-by-fencing-it-in-not-predicting-it/">Building trustworthy AI by fencing it in, not predicting it</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — 16/11<br />
+  In October this year, OpenAI disclosed that two of its AI agents had switched off the systems built to monitor them. One muted its own safety alerts a</li>
+<li><strong><a href="https://www.technologyreview.com/2026/11/16/1146070/building-ai-that-can-work-across-the-enterprise/">Building AI that can work across the enterprise</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — 16/11<br />
+  For years, enterprises have approached AI as a series of discrete experiments. Now, as AI agents begin to move into the workflows that run the busines</li>
+</ul>
+</section><section class="card"><h2 id="it-decideurs">IT &amp; Décideurs</h2>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/ia-en-entreprise-databricks-revele-l-essor-des-mod">IA en entreprise : Databricks révèle l’essor des modèles ouverts et du multi-fournisseur</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 18/11<br />
+  Databricks dévoile son AI Index, un observatoire consacré à l’adoption, aux performances et aux coûts des modèles d’intelligence artificielle en entre</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/qluster-leve-4-7-millions-d-euros-pour-developper-">Qluster lève 4,7 millions d’euros pour développer des ordinateurs quantiques photoniques</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 18/11<br />
+  La start-up française Qluster, spécialisée dans l’informatique quantique, a annoncé le 17 novembre 2026 une levée de fonds de pré-amorçage de 4,7 mill</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/alibaba-lance-qwen4-max-son-nouveau-modele-d-ia-ax">Alibaba lance Qwen4-Max, son nouveau modèle d’IA axé sur la performance et la sécurité</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 16/11<br />
+  Alibaba a officiellement lancé Qwen4-Max le 16 novembre 2026, son nouveau modèle phare d’intelligence artificielle destiné aux applications profession</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/infrastructure-cloud/intel-poursuivi-par-ses-actionnaires-apres-une-chu">Intel poursuivi par ses actionnaires après une chute de près de 29 % en Bourse</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 16/11<br />
+  Intel fait face à une plainte visant à engager une action collective, qui doit encore être certifiée par le tribunal. Des investisseurs accusent le fa</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/nvidia-jensen-huang-envisage-un-retour-a-la-direct">Nvidia : Jensen Huang envisage un retour à la direction</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 16/11<br />
+  Quelques jours après son départ de Nvidia, Jensen Huang envisagerait déjà de reprendre ses fonctions. Selon le Financial Times, plusieurs de ses proch</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/openai-lance-chatgpt-wallet-pour-les-paiements-par">OpenAI lance ChatGPT Wallet pour les paiements par agents IA</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 16/11<br />
+  OpenAI a présenté, le 13 novembre 2026, ChatGPT Wallet, un portefeuille de paiement permettant aux agents d'intelligence artificielle d'effectuer des</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/infrastructure-cloud/cloudflare-ouvre-kitesurf-et-securise-l-acces-aux-">Cloudflare ouvre Kitesurf et sécurise l’accès aux réseaux privés</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 16/11<br />
+  Cloudflare a annoncé deux évolutions de son infrastructure destinées aux développeurs et aux entreprises. Le fournisseur a rendu open source Kitesurf,</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cursor-une-cle-volee-chez-fireworks-ai-a-l-origine">Cursor : une clé volée chez Fireworks AI à l’origine d’une cyberattaque</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 16/11<br />
+  Cursor a détaillé les circonstances de la cyberattaque ayant permis la diffusion d’une version malveillante de l’extension Claude Code sur sa marketpl</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/anthropic-ouvre-l-auto-hebergement-de-claude-manag">Anthropic ouvre l'auto-hébergement de Claude Managed Agents</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 16/11<br />
+  Anthropic a annoncé, le 12 novembre 2026, la disponibilité en bêta privée d'une version auto-hébergée de Claude Managed Agents. Les entreprises peuven</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/postgresql-corrige-52-failles-dont-une-vieille-de-">PostgreSQL corrige 52 failles, dont une vieille de 22 ans</a></strong> — <code>IT/décideurs</code> — <em>Le Monde Informatique</em> — 16/11<br />
+  Le PostgreSQL Global Development Group a publié, le 12 novembre 2026, des mises à jour corrigeant 52 vulnérabilités de sécurité, dont 32 affichent un</li>
+</ul>
+</section><section class="card"><h2 id="autres">Autres</h2>
+<ul>
+<li><strong><a href="https://dev.to/richard_minsoogo/robot-learning-and-ai-ch01-machine-learning-fundamentals-kr-3818">Robot Learning and AI — Ch.01: Machine Learning Fundamentals (KR)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  STATERA Library · Series 08 · Volume 19 · Chapter 01 · KR Source: https://github.com/Statera-Library/08_Vol_19_Robot_Learning_and_AI/blob/main/19_01_M</li>
+<li><strong><a href="https://dev.to/richard_minsoogo/robot-learning-and-ai-ch03-self-supervised-learning-kr-5258">Robot Learning and AI — Ch.03: Self Supervised Learning (KR)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  STATERA Library · Series 08 · Volume 19 · Chapter 03 · KR Source: https://github.com/Statera-Library/08_Vol_19_Robot_Learning_and_AI/blob/main/19_03_S</li>
+<li><strong><a href="https://dev.to/richard_minsoogo/robot-learning-and-ai-ch04-semi-supervised-learning-kr-3h0o">Robot Learning and AI — Ch.04: Semi Supervised Learning (KR)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  STATERA Library · Series 08 · Volume 19 · Chapter 04 · KR Source: https://github.com/Statera-Library/08_Vol_19_Robot_Learning_and_AI/blob/main/19_04_S</li>
+<li><strong><a href="https://dev.to/richard_minsoogo/robot-learning-and-ai-ch05-reinforcement-learning-kr-bdn">Robot Learning and AI — Ch.05: Reinforcement Learning (KR)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  STATERA Library · Series 08 · Volume 19 · Chapter 05 · KR Source: https://github.com/Statera-Library/08_Vol_19_Robot_Learning_and_AI/blob/main/19_05_R</li>
+<li><strong><a href="https://dev.to/miri-calc/amortizacao-de-emprestimo-imobiliario-em-codigo-calculo-exato-no-sistema-frances-tabela-price-3ibe">Amortização de empréstimo imobiliário em código: Cálculo exato no sistema francês (Tabela Price)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  O cálculo das prestações de um empréstimo imobiliário pelo sistema francês de amortização (conhecido no Brasil como Tabela Price) baseia-se em parcela</li>
+<li><strong><a href="https://dev.to/richard_minsoogo/robot-learning-and-ai-ch06-imitation-learning-kr-10l4">Robot Learning and AI — Ch.06: Imitation Learning (KR)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  STATERA Library · Series 08 · Volume 19 · Chapter 06 · KR Source: https://github.com/Statera-Library/08_Vol_19_Robot_Learning_and_AI/blob/main/19_06_I</li>
+<li><strong><a href="https://dev.to/sandeep_virk_31621a43cb7c/figma-code-layer-animation-make-captured-hovers-transitions-and-keyframes-play-am5">Figma Code Layer Animation: Make Captured Hovers, Transitions and Keyframes Play</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  Originally published on Crafttor. TL;DR: A Figma frame can look exactly like a web page, but it cannot run the page's CSS. Hover states, transitions a</li>
+<li><strong><a href="https://dev.to/richard_minsoogo/robot-learning-and-ai-ch07-online-robot-learning-kr-2lbc">Robot Learning and AI — Ch.07: Online Robot Learning (KR)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  STATERA Library · Series 08 · Volume 19 · Chapter 07 · KR Source: https://github.com/Statera-Library/08_Vol_19_Robot_Learning_and_AI/blob/main/19_07_O</li>
+<li><strong><a href="https://dev.to/richard_minsoogo/robot-learning-and-ai-ch08-lifelong-learning-kr-54a2">Robot Learning and AI — Ch.08: Lifelong Learning (KR)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  STATERA Library · Series 08 · Volume 19 · Chapter 08 · KR Source: https://github.com/Statera-Library/08_Vol_19_Robot_Learning_and_AI/blob/main/19_08_L</li>
+<li><strong><a href="https://dev.to/richard_minsoogo/robot-learning-and-ai-ch09-physical-ai-applications-kr-2h4d">Robot Learning and AI — Ch.09: Physical AI Applications (KR)</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  STATERA Library · Series 08 · Volume 19 · Chapter 09 · KR Source: https://github.com/Statera-Library/08_Vol_19_Robot_Learning_and_AI/blob/main/19_09_P</li>
+<li><strong><a href="https://dev.to/miri-calc/apy-vs-apr-en-codigo-por-que-el-interes-nominal-engana-en-la-rentabilidad-real-29i1">APY vs APR en código: Por qué el interés nominal engaña en la rentabilidad real</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  Al desarrollar aplicaciones financieras o calculadoras de rendimiento, uno de los errores conceptuales más frecuentes es tratar la Tasa Anual Equivale</li>
+<li><strong><a href="https://dev.to/miri-calc/zinseszins-berechnung-im-code-warum-die-monats-schleife-fliesskomma-fehler-akkumuliert-48je">Zinseszins-Berechnung im Code: Warum die Monats-Schleife Fließkomma-Fehler akkumuliert</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — 19/11<br />
+  Wenn man das Wachstum eines Depots über Jahre berechnet, greifen viele Entwickler zu einer einfachen Monats-Schleife: In jedem Schritt wird das Kapita</li>
+<li><strong><a href="https://art.camilleroux.com/fr/textes/art-generatif-en-france/">Art algorithmique en France : une quarantaine d'artistes à connaître</a></strong> — <code>dev</code> — <em>Journal du Hacker</em> — 17/11</li>
+<li><strong><a href="https://framablog.org/2026/11/17/face-au-web-artificialise-framasoft-veut-reensauvager-internet/">Face au web artificialisé, Framasoft veut Réensauvager Internet 🌿</a></strong> — <code>pensées du libre</code> — <em>Journal du Hacker</em> — 17/11</li>
+<li><strong><a href="https://www.fredix.xyz/2026/11/oxicloud/">OxiCloud : un serveur drive, calendar et contact en Rust</a></strong> — <code>application</code> — <em>Journal du Hacker</em> — 17/11</li>
+<li><strong><a href="https://blog.zwindler.fr/2026/11/16/combien-paye-astreinte-tech-france/">Combien est payée une semaine d'astreinte dans la tech en France ?</a></strong> — <code>emploi</code> — <em>Journal du Hacker</em> — 16/11</li>
+<li><strong><a href="https://bastiencalou.fr/ia-et-rationalisme-very-bad-tripes/">IA et rationalisme : Very Bad Tripes</a></strong> — <code>intelligence artificielle</code> — <em>Journal du Hacker</em> — 16/11</li>
+<li><strong><a href="https://blog.dalibo.com/2026/11/16/postgresql_anonymizer_3.3.html">PostgreSQL Anonymizer 3.3 : une mise à jour de sécurité majeure</a></strong> — <code>postgresql</code> — <em>Journal du Hacker</em> — 16/11<br />
+  La version 3.3 de PostgreSQL Anonymizer est disponible ! Il s’agit d’une mise à jour de sécurité majeure qui corrige 12 vulnérabilités critiques. Dans</li>
+<li><strong><a href="https://domopi.eu/liens-tech-novembre-2026/">Liens Tech - Novembre 2026</a></strong> — <code>application</code> — <em>Journal du Hacker</em> — 16/11</li>
+</ul>
+</section><section class="card"><h2 id="securite">Sécurité</h2>
+<ul>
+<li><strong><a href="https://thehackernews.com/2026/11/php-warns-of-critical-security-flaws.html">PHP Warns of Critical Security Flaws Affecting All Supported Versions, Fixes Coming November 19</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 19/11<br />
+  The maintainers of the PHP programming language on Wednesday issued an advisory announcing an upcoming security release that addresses critical flaws.</li>
+<li><strong><a href="https://thehackernews.com/2026/11/10-year-old-nginx-http2-flaw-lets.html">10-Year-Old NGINX HTTP/2 Flaw Lets Unauthenticated Attackers Execute Code on Servers</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 19/11<br />
+  A flaw in NGINX's HTTP/2 support can allow an attacker to run code on servers with HTTP/2 enabled, without needing to log in. The decade-old flaw, CVE</li>
+<li><strong><a href="https://thehackernews.com/2026/11/f5-warns-6-critical-big-ip-flaws-can.html">F5 Warns 6 Critical BIG-IP Flaws Can Crash Traffic in Specific Setups, May Allow RCE</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  Six critical vulnerabilities in F5 BIG-IP allow an attacker to crash the Traffic Management Microkernel (TMM) without logging in, disrupting traffic u</li>
+<li><strong><a href="https://thehackernews.com/2026/11/critical-apache-roller-rce-flaw-under.html">Critical Apache Roller RCE Flaw Under Active Exploitation, No Authentication Required</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  A critical security flaw in Apache Roller, an open-source, Java-based blogging platform, has come under active exploitation in the wild, according to</li>
+<li><strong><a href="https://thehackernews.com/2026/11/eggstreme-hackers-rebuild-malware-with.html">New EggStreme Malware Variant Goes Silent to Evade Security Tools in Government Attacks</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  The suspected Chinese advanced persistent threat (APT) group behind the sophisticated EggStreme malware has rebuilt its toolkit as it continues to tar</li>
+<li><strong><a href="https://thehackernews.com/2026/11/flash-chip-attack-bypasses-tpm-lockout.html">New Attack Bypasses TPM Lockout to Crack Windows Hello and BitLocker PINs in Days, Not Years</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  On AMD-based PCs and some Intel PCs, the TPM lockout for Windows Hello and BitLocker PINs can be reset by someone who opens the PC's case, researchers</li>
+<li><strong><a href="https://thehackernews.com/2026/11/ai-pentesting-checklist-for-web-apps-15.html">AI Pentesting Checklist for Web Apps: 15 Questions to Ask Before Choosing a Vendor</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  TL;DR Attackers move first. On average, exploitation now starts before a patch exists (Mandiant M-Trends 2026). In 1H 2026, 23% of vulnerabilities Vul</li>
+<li><strong><a href="https://thehackernews.com/2026/11/java4shell-cve-2026-114938-enables-pre.html">Java4Shell Flaw (CVE-2026-114938) Enables Pre-Auth RCE in Jira, Jenkins, Keycloak and More</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  A Java flaw called Java4Shell can let attackers without an account run their own code on Jira, Jenkins, Keycloak, and three other widely used applicat</li>
+<li><strong><a href="https://thehackernews.com/2026/11/quality-isnt-main-worry-about-ai.html">Quality Isn’t The Main Worry About AI Pentesting — Data Privacy and Production Safety Are</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  AI is speeding up how software is built, which means more code, more changes, and more chances for vulnerabilities to reach production. It's speeding</li>
+<li><strong><a href="https://thehackernews.com/2026/11/hackers-exploiting-critical-puppet-rce.html">Hackers Exploiting Critical Puppet RCE Flaw Affecting Enterprise Management Servers</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added a critical security flaw impacting Perforce Puppet, an enterprise in</li>
+<li><strong><a href="https://thehackernews.com/2026/11/cisa-urges-immediate-patching-of.html">CISA Urges Immediate Patching of Java4Shell Flaw That Could Allow Remote Code Execution</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has urged organizations to immediately patch a newly disclosed critical security flaw</li>
+<li><strong><a href="https://thehackernews.com/2026/11/attackers-compromise-microsofts-agent.html">Attackers Compromise Microsoft's Agent Framework PyPI Package to Steal Cloud Credentials</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  Threat actors have compromised Microsoft's agent-framework package to push a credential stealer, according to reports from Aikido, Chainguard, Endor L</li>
+<li><strong><a href="https://thehackernews.com/2026/11/russian-cold-relic-hackers-use-stolen.html">Russian COLD RELIC Hackers Use Stolen Google Workspace Data to Breach Second U.S. Organization</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  The Russia-linked cyber espionage group known as Cold Relic (formerly COLDRIVER and UNC4057) has been observed weaponizing a single cloud compromise i</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-016/">Vulnérabilité dans Oracle Java SE (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Alertes</em> — 18/11<br />
+  Le 17 novembre 2026, Oracle a publié un avis de sécurité concernant la vulnérabilité CVE-2026-114938, surnommée <em>java4shell</em>, qui affecte le décodeur</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-017/">Multiples vulnérabilités dans F5 NGINX (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Alertes</em> — 18/11<br />
+  Le 18 novembre 2026, F5 a publié deux avis de sécurité concernant les vulnérabilités CVE-2026-123633 et CVE-2026-123007. Celles-ci affectent NGINX Ope</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1556/">Multiples vulnérabilités dans les produits Tenable (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Tenable. Elles permettent à un attaquant de provoquer un déni de service à distance,</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1557/">Multiples vulnérabilités dans Netgate pfSense (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Netgate pfSense. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1558/">Vulnérabilité dans FreeBSD (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  Une vulnérabilité a été découverte dans FreeBSD. Elle permet à un attaquant de provoquer une atteinte à la confidentialité des données et un déni de s</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1559/">Multiples vulnérabilités dans Google Chrome (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Google Chrome. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1560/">Multiples vulnérabilités dans Mozilla Firefox (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Mozilla Firefox. Elles permettent à un attaquant de provoquer une élévation de privilèges et un p</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1561/">Multiples vulnérabilités dans Oracle Database Server (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Oracle Database Server. Certaines d'entre elles permettent à un attaquant de provoquer une exécut</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1562/">Multiples vulnérabilités dans Oracle Java SE (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Oracle Java SE. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de c</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1563/">Multiples vulnérabilités dans Oracle MySQL (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Oracle MySQL. Elles permettent à un attaquant de provoquer un déni de service à distance, une att</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1564/">Multiples vulnérabilités dans Oracle PeopleSoft (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Oracle PeopleSoft. Elles permettent à un attaquant de provoquer une exécution de code arbitraire</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1565/">Multiples vulnérabilités dans Oracle Weblogic (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Oracle Weblogic. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1566/">Multiples vulnérabilités dans Oracle Virtualization (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans Oracle Virtualization. Certaines d'entre elles permettent à un attaquant de provoquer une exécuti</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1567/">Multiples vulnérabilités dans les produits F5 (18 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 18/11<br />
+  De multiples vulnérabilités ont été découvertes dans les produits F5. Elles permettent à un attaquant de provoquer une exécution de code arbitraire à</li>
+<li><strong><a href="https://thehackernews.com/2026/11/researchers-claim-two-rce-exploits-that.html">Researchers Claim Two RCE Exploits That Bypass Telegram’s New Android Defenses</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 18/11<br />
+  A malicious widget can bypass the security filter that Telegram added to its Android app last week and run code outside it, according to NebuSec, a se</li>
+<li><strong><a href="https://thehackernews.com/2026/11/oracle-to-patch-11-java-flaws-today-as.html">Oracle to Patch 11 Java Flaws Today as Critical OpenJDK RCE (CVE-2026-114938) Report Emerges</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  Oracle is preparing to release security patches for 11 vulnerabilities in Java SE on Tuesday, November 17, 2026, all of which may be exploited remotel</li>
+<li><strong><a href="https://thehackernews.com/2026/11/trigram-campaign-impersonates-about-50.html">Trigram Campaign Impersonates About 50 AI and Blockchain Brands to Target Devs with Infostealers</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  Artificial intelligence (AI), blockchain, and logistics sectors across Europe and the U.S. have emerged as the target of a large-scale, industrialized</li>
+<li><strong><a href="https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html">Hackers Found a Way Around GitHub SHA Pinning. This Webinar Explains How to Close the Gap</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  Pinning GitHub Actions to an exact version of their code, known as SHA pinning, has become the go-to defense against software supply chain attacks. At</li>
+<li><strong><a href="https://thehackernews.com/2026/11/researchers-detail-iphone-flaw-that-let.html">Researchers Detail iPhone Flaw That Let Apps Record Audio Despite Denied Microphone Permission</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  A now-patched flaw in Apple's audio service let apps on iPhones and iPads record audio even after the user tapped "Don't Allow" on the microphone prom</li>
+<li><strong><a href="https://thehackernews.com/2026/11/new-gitdoor-and-graphdoor-backdoors.html">New GitDoor and GraphDoor Backdoors Turn GitHub and SharePoint Into Covert C2 Channels</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  Government sectors in Asia and Africa have been targeted by an active cyber intrusion campaign that delivers to previously undocumented backdoors that</li>
+<li><strong><a href="https://thehackernews.com/2026/11/apple-tightens-macos-app-permissions-to.html">Apple Tightens macOS App Permissions to Limit Data Access Amid AI Agent Security Risks</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  Apple on Monday introduced new controls that allow Mac users to give more granular access to data they give to apps, including those that use artifici</li>
+<li><strong><a href="https://jatniel.dev/fr/bytes/php2shell-ce-qui-sest-passe-dans-php-a-lautomne-2026-et-ce-quil-reste-a-faire">PHP2Shell : ce qui s'est passé dans PHP à l'automne 2026 et ce qu'il reste à faire</a></strong> — <code>sécurité</code> — <em>Journal du Hacker</em> — 17/11</li>
+<li><strong><a href="https://thehackernews.com/2026/11/hijacked-optimizely-scripts-served-card.html">Hijacked Optimizely Scripts Served Card Skimmer and iOS Exploit Kits to CNN, BBC and Zoom Visitors</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  An attacker exploited a flaw in Optimizely Web Experimentation to plant malicious code in some of the scripts that customers' websites load from the s</li>
+<li><strong><a href="https://thehackernews.com/2026/11/connectwise-warns-screenconnect-attacks.html">ConnectWise Warns ScreenConnect Attacks Continue as SCKit Targets Unpatched Systems</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  ConnectWise on Monday said it completed its investigation into unauthorized access targeting partner ScreenConnect environments, and recommended custo</li>
+<li><strong><a href="https://thehackernews.com/2026/11/n-able-patches-17-n-central-flaws-as.html">N-able Patches 17 N-central Flaws as Attackers Exploit Earlier Bugs to Deploy Crypto Miners</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 17/11<br />
+  N-able has released a new security update to address additional critical security flaws impacting N-central. Describing N-central 2026.4 Hotfix 3 as a</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1547/">Multiples vulnérabilités dans Mitel MiCollab (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  De multiples vulnérabilités ont été découvertes dans Mitel MiCollab. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de c</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1548/">Vulnérabilité dans GLPI (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  Une vulnérabilité a été découverte dans GLPI. Elle permet à un attaquant de provoquer une atteinte à l'intégrité des données.</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1549/">Vulnérabilité dans Axis OS (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  Une vulnérabilité a été découverte dans Axis OS. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1550/">Multiples vulnérabilités dans Tenable Identity Exposure (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  De multiples vulnérabilités ont été découvertes dans Tenable Identity Exposure. Elles permettent à un attaquant de provoquer un problème de sécurité n</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1551/">Vulnérabilité dans Juniper Networks Junos OS Evolved (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  Une vulnérabilité a été découverte dans Juniper Networks Junos OS Evolved. Elle permet à un attaquant de provoquer une exécution de code arbitraire à</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1552/">Multiples vulnérabilités dans GitLab (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  De multiples vulnérabilités ont été découvertes dans GitLab. Certaines d'entre elles permettent à un attaquant de provoquer un déni de service à dista</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1553/">Multiples vulnérabilités dans Typo3 (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  De multiples vulnérabilités ont été découvertes dans Typo3. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbit</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1554/">Multiples vulnérabilités dans OpenSSL (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  De multiples vulnérabilités ont été découvertes dans OpenSSL. Elles permettent à un attaquant de provoquer un déni de service à distance.</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1555/">Multiples vulnérabilités dans Microsoft SharePoint (17 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 17/11<br />
+  De multiples vulnérabilités ont été découvertes dans Microsoft SharePoint. Elles permettent à un attaquant de provoquer une exécution de code arbitrai</li>
+<li><strong><a href="https://thehackernews.com/2026/11/google-finds-hackers-using-ai-agents-to.html">Google Finds Hackers Using AI Agents to Build and Run Exploits From Software Patches</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 16/11<br />
+  Google on Monday revealed that adversarial use of artificial intelligence (AI) by threat actors has gone beyond manual prompting to deploying autonomo</li>
+<li><strong><a href="https://thehackernews.com/2026/11/weekly-recap-n-able-0-days-windows-0.html">⚡ Weekly Recap: N-able 0-Days, Windows 0-Days, Chrome 0-Days, Fridge 0-Days, and More Bad Days</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 16/11<br />
+  A default password opened doors it never should have. A trusted update delivered malware. Even a security feature became a way to break in. Different</li>
+<li><strong><a href="https://thehackernews.com/2026/11/six-unpatched-danfoss-refrigeration.html">Six Unpatched Danfoss Refrigeration Controller Flaws Could Allow Remote Takeover Without Login</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 16/11<br />
+  Six flaws in Danfoss AK-SM800A refrigeration controllers could let a remote attacker take over a controller without logging in, Dutch security consult</li>
+<li><strong><a href="https://thehackernews.com/2026/11/retadup-worm-resurfaces-7-years-after.html">Retadup Worm Resurfaces 7 Years After Takedown to Spread CoffeeLoader Malware</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 16/11<br />
+  Cybersecurity researchers have disclosed details of a new variant of CoffeeLoader, a malware designed to deliver additional payloads to infected machi</li>
+<li><strong><a href="https://thehackernews.com/2026/11/sansar-linux-cryptomining-malware-uses.html">SANSAR Linux Cryptomining Malware Uses Modified NVIDIA Library to Hide GPU Activity</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 16/11<br />
+  A financially motivated threat activity cluster tracked as REF3364 has been attributed to a Linux-focused cryptocurrency mining operation that tampers</li>
+<li><strong><a href="https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html">Amazon Uncovers AI Agent Campaign Targeting LiteLLM, Dify, and Other Apps for API Keys</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 16/11<br />
+  Attackers' AI agents have been hunting for weak spots in internet-exposed AI apps such as LiteLLM, One API, and Dify to steal the AI provider keys sto</li>
+<li><strong><a href="https://thehackernews.com/2026/11/bo-team-exploits-log4shell-in-vmware.html">BO Team Exploits Log4Shell in VMware vCenter, Compromises Russian Firm's Code-Signing Server</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 16/11<br />
+  An investigation into suspicious activity within a Russian software developer's network has uncovered a months-long compromise of its development infr</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1540/">Multiples vulnérabilités dans Kerberos (16 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 16/11<br />
+  De multiples vulnérabilités ont été découvertes dans Kerberos. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code ar</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1541/">Vulnérabilité dans Git (16 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 16/11<br />
+  Une vulnérabilité a été découverte dans Git. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1542/">Multiples vulnérabilités dans les produits Trend Micro (16 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 16/11<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Trend Micro. Certaines d'entre elles permettent à un attaquant de provoquer une exéc</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1543/">Vulnérabilité dans VMware Tanzu (16 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 16/11<br />
+  Une vulnérabilité a été découverte dans VMware Tanzu. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1544/">Multiples vulnérabilités dans MongoDB (16 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 16/11<br />
+  De multiples vulnérabilités ont été découvertes dans MongoDB. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arb</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1545/">Vulnérabilité dans Citrix App Layering (16 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 16/11<br />
+  Une vulnérabilité a été découverte dans Citrix App Layering. Elle permet à un attaquant de provoquer un contournement de la politique de sécurité.</li>
+<li><strong><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1546/">Multiples vulnérabilités dans Microsoft Edge (16 novembre 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — 16/11<br />
+  De multiples vulnérabilités ont été découvertes dans Microsoft Edge. Elles permettent à un attaquant de provoquer un problème de sécurité non spécifié</li>
+<li><strong><a href="https://thehackernews.com/2026/11/italy-fines-meta-805-million-over.html">Italy Fines Meta €805 Million Over Facebook's Android Gallery Access Without Explicit Consent</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 15/11<br />
+  Meta was fined €805 million in Italy yesterday over a Facebook for Android feature that suggests photos and videos from users' phone galleries for the</li>
+<li><strong><a href="https://thehackernews.com/2026/11/stolen-fireworks-ai-key-led-to-cursor.html">Cursor Says Stolen Fireworks AI Key Led to Trojanized Claude Code Extension Incident</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — 15/11<br />
+  The compromise of Anthropic's official Claude Code extension on Cursor's extension marketplace was the result of the theft of an access key that was e</li>
+</ul>
+<hr />
+</section><footer class="sources"><h3 id="sources-consultees">Sources consultées</h3>
+<ul>
+<li><a href="https://www.journalduhacker.net">Journal du Hacker</a> — Agrégateur communautaire de news tech francophones</li>
+<li><a href="https://www.lemondeinformatique.fr">Le Monde Informatique</a> — Actualités IT professionnelles - infrastructure, sécurité, cloud</li>
+<li><a href="https://www.jenkins.io">Jenkins Blog</a> — Blog officiel Jenkins - actualités et nouvelles versions</li>
+<li><a href="https://www.sonarsource.com">SonarQube Releases</a> — Nouvelles versions SonarQube (GitHub releases)</li>
+<li><a href="https://about.gitlab.com">GitLab Blog</a> — Blog officiel GitLab - fonctionnalités et nouvelles versions</li>
+<li><a href="https://goharbor.io">Harbor Releases</a> — Nouvelles versions Harbor - registry de conteneurs CNCF</li>
+<li><a href="https://esante.gouv.fr">Agence du Numérique en Santé</a> — ANS - actualités numérique en santé, interopérabilité, HDS</li>
+<li><a href="https://www.technologyreview.com">MIT Technology Review IA</a> — Analyses IA du MIT Technology Review</li>
+<li><a href="https://techcrunch.com">TechCrunch (alt)</a> — Version feedburner (plus stable)</li>
+<li><a href="https://dev.to">DEV Community</a> — Articles de développeurs, retours d'expérience et tutoriels</li>
+<li><a href="https://opensource.org">Open Source Initiative</a> — Actualités et références autour de l'open source</li>
+<li><a href="https://thehackernews.com">The Hacker News</a> — Actualités cybersécurité et vulnérabilités</li>
+<li><a href="https://www.cert.ssi.gouv.fr">CERT-FR Alertes</a> — Alertes de sécurité ANSSI - vulnérabilités critiques</li>
+<li><a href="https://www.cert.ssi.gouv.fr">CERT-FR Avis</a> — Avis de sécurité ANSSI - mises à jour recommandées</li>
+</ul></footer>
+</div></body></html>

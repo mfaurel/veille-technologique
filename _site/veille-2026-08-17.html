@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veille tech — 2026-08-17</title>
+<style>
+:root {
+  --bg:#f6f7f9; --card:#fff; --fg:#1f2430; --muted:#667085; --line:#e4e7ec;
+  --accent:#2563eb; --th:#f2f4f7;
+  --crit:#d92d20; --crit-bg:#fef3f2;
+  --high:#dc6803; --high-bg:#fffaeb;
+  --med:#a16207;  --med-bg:#fefce8;
+  --info:#667085; --info-bg:#f2f4f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1117; --card:#171a22; --fg:#e6e8ee; --muted:#98a2b3; --line:#2a2f3a;
+    --accent:#6ea8ff; --th:#1e222c;
+    --crit:#ff6b60; --crit-bg:#2a1513;
+    --high:#ffa94d; --high-bg:#2a1f10;
+    --med:#e3c04d;  --med-bg:#26220f;
+    --info:#98a2b3; --info-bg:#1e222c;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg);
+  color:var(--fg); line-height:1.55; }
+.container { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 4rem; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.back { display:inline-block; margin-bottom:1rem; font-size:.9rem; }
+
+h1 { font-size:1.7rem; margin:.25rem 0 .5rem; }
+h2 { font-size:1.3rem; margin:2.2rem 0 .8rem; padding-bottom:.35rem; border-bottom:2px solid var(--line);
+  scroll-margin-top:4rem; }
+h3 { font-size:1.02rem; margin:1.4rem 0 .5rem; }
+p { margin:.5rem 0; }
+hr { border:none; border-top:1px solid var(--line); margin:2rem 0; }
+strong { font-weight:600; }
+em { color:var(--muted); font-style:normal; }
+
+blockquote { margin:.5rem 0 1rem; padding:.5rem .9rem; background:var(--card);
+  border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; color:var(--muted); }
+
+ul { margin:.4rem 0 .4rem 1.3rem; }
+li { margin:.4rem 0; }
+
+/* navigation par thème */
+nav.toc { position:sticky; top:0; z-index:5; display:flex; gap:.4rem; flex-wrap:wrap;
+  padding:.6rem 0; margin-bottom:.5rem; background:var(--bg); border-bottom:1px solid var(--line); }
+nav.toc a { padding:.25rem .7rem; font-size:.85rem; background:var(--card);
+  border:1px solid var(--line); border-radius:999px; color:var(--fg); }
+nav.toc a:hover { border-color:var(--accent); text-decoration:none; }
+
+/* cartes par thème */
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:.3rem 1.2rem 1rem; margin-top:1.4rem; }
+section.card > h2 { border:none; margin:.8rem 0 .4rem; padding:0; }
+section.card h3 { margin:1.2rem 0 .3rem; padding-bottom:.25rem; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+section.card > ul { list-style:none; margin:.4rem 0; }
+section.card > ul > li, section.card h3 + ul > li { padding:.55rem 0; border-bottom:1px solid var(--line); margin:0; }
+section.card ul > li:last-child { border-bottom:none; }
+section.card .table-wrap { background:transparent; }
+section.retenir { border-left:4px solid var(--crit); }
+section.retenir > ul > li { border-bottom:none; padding:.3rem 0; }
+footer.sources { margin-top:1.5rem; color:var(--muted); font-size:.85rem; }
+footer.sources h3 { font-size:.85rem; margin:0 0 .3rem; }
+
+/* tableaux */
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card);
+  margin:.5rem 0 1rem; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th { background:var(--th); text-align:left; font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.03em; color:var(--muted); white-space:nowrap; }
+th, td { padding:.55rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:var(--th); }
+
+/* niveaux de criticité */
+section.sev { margin:1rem 0 1.4rem; }
+section.card section.sev > h3 { text-transform:none; letter-spacing:0; border:none; }
+section.sev > h3 { display:inline-block; padding:.25rem .8rem; border-radius:999px; font-size:.95rem; margin:0 0 .3rem; }
+section.sev-crit > h3 { background:var(--crit-bg); color:var(--crit); }
+section.sev-high > h3 { background:var(--high-bg); color:var(--high); }
+section.sev-med  > h3 { background:var(--med-bg);  color:var(--med); }
+section.sev-info > h3 { background:var(--info-bg); color:var(--info); }
+section.sev-crit .table-wrap { border-left:4px solid var(--crit); }
+section.sev-high .table-wrap { border-left:4px solid var(--high); }
+section.sev-med  .table-wrap { border-left:4px solid var(--med); }
+section.sev-info .table-wrap { border-left:4px solid var(--info); }
+
+/* score CVSS */
+.cvss { display:inline-block; min-width:2.6rem; text-align:center; padding:.1rem .45rem; border-radius:6px;
+  font-weight:700; font-variant-numeric:tabular-nums; }
+.cvss-c { background:var(--crit); color:#fff; }
+.cvss-h { background:var(--high); color:#fff; }
+.cvss-m { background:var(--med-bg); color:var(--med); border:1px solid var(--med); }
+.cvss-l { background:var(--info-bg); color:var(--info); }
+.cvss-na { color:var(--muted); }
+
+/* page d'index */
+header { border-bottom:2px solid var(--line); padding-bottom:1rem; margin-bottom:1.5rem; }
+header h1 { color:var(--accent); }
+header p { color:var(--muted); font-size:.9rem; }
+.report-list { list-style:none; margin:0; }
+.report-list a { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; background:var(--card);
+  border:1px solid var(--line); border-radius:8px; color:var(--fg); }
+.report-list a:hover { border-color:var(--accent); text-decoration:none; }
+.report-list .date { font-weight:600; color:var(--accent); min-width:7rem; }
+.report-list .count { margin-left:auto; font-size:.8rem; color:var(--muted); }
+
+@media (max-width:640px) { h1 { font-size:1.4rem; } th, td { padding:.45rem .5rem; } }
+</style>
+</head>
+<body><div class="container">
+<a class="back" href="index.html">← Retour</a>
+<nav class="toc"><a href="#forge-logicielle">Forge logicielle</a><a href="#intelligence-artificielle">Intelligence Artificielle</a><a href="#autres">Autres</a><a href="#securite">Sécurité</a></nav><blockquote>
+<p>⚠️ Flux indisponibles : Harbor Releases</p>
+</blockquote>
+<h1 id="veille-tech-lundi-17-aout-2026">Veille Tech — lundi 17 août 2026</h1>
+<blockquote>
+<p>50 articles · 14 sources · 24 dernières heures</p>
+</blockquote>
+<section class="card"><h2 id="forge-logicielle">Forge logicielle</h2>
+<ul>
+<li><strong><a href="https://community.sonarsource.com/t/new-version-of-our-bug-detection-engine-feedback-welcome/187376">New version of our bug detection engine — feedback welcome</a></strong> — <code>forge/Sonar</code> — <em>SonarQube Releases</em> — [14/08]<br />
+  We’re happy to announce the launch of a new version of our bug detection engine on SonarQube Cloud (soon to come on SonarQube server). This release ta</li>
+</ul>
+</section><section class="card"><h2 id="intelligence-artificielle">Intelligence Artificielle</h2>
+<ul>
+<li><strong><a href="https://www.technologyreview.com/2026/08/13/1141904/flock-is-tightening-its-rules-in-response-to-a-growing-surveillance-backlash/">Flock is tightening its rules in response to a growing surveillance backlash</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — [13/08]<br />
+  The police-tech giant Flock is announcing today that it will change officers’ access to its nationwide network of license plate readers, in an apparen</li>
+<li><strong><a href="https://www.technologyreview.com/2026/08/13/1141410/how-kids-feel-about-ai-own-words/">How kids feel about AI, in their own words</a></strong> — <code>IA/général</code> — <em>MIT Technology Review IA</em> — [13/08]<br />
+  When we set out to talk to kids about artificial intelligence, we thought we knew what we’d hear. We expected some to tell us they were using it to ch</li>
+</ul>
+</section><section class="card"><h2 id="autres">Autres</h2>
+<ul>
+<li><strong><a href="https://dev.to/julie_elis_01325f/why-walk-when-you-can-ski-ditching-the-type-wait-check-loop-for-voice-coding-31b3">Why Walk When You Can SKI: Ditching the Type-Wait-Check Loop for Voice Coding</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  Typing a prompt to an AI coding agent is a lot like walking: controlled, deliberate, one careful step at a time. You form the whole thought in your he</li>
+<li><strong><a href="https://dev.to/unmannedops/your-agents-not-done-lies-as-often-as-its-done-1ea2">Your agent's "not done" lies as often as its "done"</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  There is a well-worn rule for running agents: don't trust the agent when it says it finished. Go look at the artifact. Good rule. We follow it. It did</li>
+<li><strong><a href="https://dev.to/gitlab_3188/a-bad-prompt-will-waste-your-free-model-calls-lint-the-contract-first-16ln">A Bad Prompt Will Waste Your Free Model Calls. Lint the Contract First.</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  Last Tuesday, my pipeline called a free model three times on the same commit. The output looked confident every time. It was wrong every time. The mod</li>
+<li><strong><a href="https://dev.to/ankit_verma_e2fa7fb2aa95d/spring-proxies-jdk-dynamic-vs-cglib-1fg1">Spring proxies: JDK dynamic vs CGLIB</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  You put @Transactional on a method and a database transaction opens before it runs and commits when it returns — yet you never wrote a line to start o</li>
+<li><strong><a href="https://dev.to/wolfejam/i-built-a-lying-mcp-server-on-purpose-heres-how-you-catch-it-102g">"I built a lying MCP server on purpose — here's how you catch it"</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  TL;DR — A server's README can say anything. Its tools/list response either backs that up or it doesn't. I built mcp-worse — a second binary, sharing t</li>
+<li><strong><a href="https://dev.to/nayankyada/nextjs-project-scope-what-to-define-before-you-write-a-line-of-code-id2">Next.js project scope: what to define before you write a line of code</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  Scoping a Next.js project before development starts is the single fastest way to avoid mid-build surprises on budget and timeline. Most project overru</li>
+<li><strong><a href="https://dev.to/_02121fbe984480fd65fc/using-pixelrag-with-claude-code-august-2026-visual-rag-for-documents-with-tables-and-diagrams-82c">Using PixelRAG with Claude Code (August 2026) — Visual RAG for Documents with Tables and Diagrams</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  PixelRAG is a visual RAG tool that treats web pages, PDFs, and images as screenshots rather than text — preserving the layout of tables and charts so</li>
+<li><strong><a href="https://dev.to/vickybuilds/linux-vs-unix-which-should-you-choose-for-development-in-2026-34ia">Linux vs Unix: Which Should You Choose for Development in 2026?</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  Author: Vicky [🔹 Profile] vickybuilds on Dev.to Linux vs Unix: Which Should You Choose for Development in 2026? The debate between Linux and Unix isn'</li>
+<li><strong><a href="https://dev.to/danzizhangdev/the-outbox-pattern-is-four-sentences-in-a-blog-post-here-are-three-incidents-from-running-it-4iek">The outbox pattern is four sentences in a blog post. Here are three incidents from running it.</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  Write the event into the same transaction as the row. Poll the table. Send to Kafka. Mark it sent. That's the whole pattern, and every version of it y</li>
+<li><strong><a href="https://dev.to/hackrs_6393/model-generated-github-actions-need-a-permission-gate-5570">Model-Generated GitHub Actions Need a Permission Gate</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  A model can write a valid GitHub Actions workflow that still leaks a secret. Lint the syntax, then gate the permissions. The failure mode Most checks</li>
+<li><strong><a href="https://dev.to/bokuwalily/your-cron-job-exits-0-and-does-nothing-reading-chromes-cookie-sqlite-to-know-if-a-session-is-3c55">Your Cron Job Exits 0 and Does Nothing: Reading Chrome's Cookie SQLite to Know If a Session Is Actually Alive</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  An automation job can fail for days without making a single sound. Mine did: one Instagram lane ran twelve times a day, logged "done" every time, rais</li>
+<li><strong><a href="https://dev.to/abhishek_sharma_a9792aee8/this-week-in-ai-indian-markets-a-safety-pause-a-price-war-and-a-pullback-that-isnt-what-it-3p57">This week in AI + Indian markets: a safety pause, a price war, and a pullback that isn't what it looks like</a></strong> — <code>dev/general</code> — <em>DEV Community</em> — [17/08]<br />
+  Three stories from the past week worth more than a scroll-past — one about how close AI safety came to a real test, one about what's happening to the</li>
+<li><strong><a href="https://blog.journalduhacker.net/index.php?article600/liens-interessants-journal-du-hacker-semaine-33-2026">Liens intéressants Journal du hacker semaine #33</a></strong> — <code>journal du hacker</code> — <em>Journal du Hacker</em> — [17/08]</li>
+<li><strong><a href="https://jatniel.dev/fr/bytes/debian-Linux-33-ans">Debian a 33 ans : pour moi, tout a commencé là</a></strong> — <code>debian</code> — <em>Journal du Hacker</em> — [16/08]</li>
+<li><strong><a href="https://une-tasse-de.cafe/blog/atproto-pds/">Sous le capot de Bluesky : l'ATProto</a></strong> — <code>réseaux sociaux</code> — <em>Journal du Hacker</em> — [16/08]</li>
+<li><strong><a href="https://www.camilleroux.com/chatgpt-gratuit-sans-quota-vercel-compile-typescript-en-natif-veille-69/">Veille #69 - 35 actus qu'il ne fallait pas rater cette semaine</a></strong> — <code>dev</code> — <em>Journal du Hacker</em> — [14/08]</li>
+<li><strong><a href="https://domopi.eu/liens-tech-aout-2026/">Liens Tech - Août 2026</a></strong> — <code>application</code> — <em>Journal du Hacker</em> — [14/08]</li>
+<li><strong><a href="https://slash-root.fr/atuin-auto-heberger-historique-shell/">Atuin : auto-héberger son historique shell</a></strong> — <code>application</code> — <em>Journal du Hacker</em> — [14/08]</li>
+<li><strong><a href="https://maxence.maireaux.fr/fr/blog/ia-resurrection-mythe-10x-engineer/">On a mis dix ans à enterrer le mythe du 10x engineer. L'IA est en train de le déterrer.</a></strong> — <code>intelligence artificielle</code> — <em>Journal du Hacker</em> — [13/08]</li>
+<li><strong><a href="https://opensource.org/blog/why-openness-matters-more-than-ever">Why Openness Matters More Than Ever</a></strong> — <code>open-source/general</code> — <em>Open Source Initiative</em> — [13/08]<br />
+  Members Newsletter – August 2026: Every model making headlines today, open or closed, sits on top of Open Source code, runs on Open Source infrastruct</li>
+<li><strong><a href="https://opensource.org/blog/eu-ai-act-and-cra-timelines-and-resources">EU AI Act and CRA: Timelines and Resources</a></strong> — <code>open-source/general</code> — <em>Open Source Initiative</em> — [13/08]<br />
+  Over the last month, the EU has passed two milestones in implementing its Cyber Resilience (CRA) and AI acts. The OSI has been engaged with European p</li>
+</ul>
+</section><section class="card"><h2 id="securite">Sécurité</h2>
+<ul>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1019/">Multiples vulnérabilités dans les produits Mattermost (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Mattermost. Elles permettent à un attaquant de provoquer un problème de sécurité non</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1020/">Multiples vulnérabilités dans Elastic Kibana (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans Elastic Kibana. Certaines d'entre elles permettent à un attaquant de provoquer une élévation de p</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1021/">Multiples vulnérabilités dans Stormshield Network Security (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans Stormshield Network Security. Certaines d'entre elles permettent à un attaquant de provoquer une</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1022/">Multiples vulnérabilités dans les produits Netgate (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Netgate. Certaines d'entre elles permettent à un attaquant de provoquer une exécutio</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1023/">Multiples vulnérabilités dans Tenable Security Center (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans Tenable Security Center. Certaines d'entre elles permettent à un attaquant de provoquer une exécu</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1024/">Multiples vulnérabilités dans PostgreSQL (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans PostgreSQL. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1025/">Vulnérabilité dans les produits Sophos (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  Une vulnérabilité a été découverte dans les produits Sophos. Elle permet à un attaquant de provoquer une élévation de privilèges.</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1026/">Vulnérabilité dans OpenSSL (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  Une vulnérabilité a été découverte dans OpenSSL. Elle permet à un attaquant de provoquer un déni de service à distance.</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1027/">Multiples vulnérabilités dans le noyau Linux d'Ubuntu (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux d'Ubuntu. Certaines d'entre elles permettent à un attaquant de provoquer une éléva</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1028/">Multiples vulnérabilités dans le noyau Linux de Red Hat (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux de Red Hat. Certaines d'entre elles permettent à un attaquant de provoquer une exé</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1029/">Multiples vulnérabilités dans le noyau Linux de SUSE (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux de SUSE. Certaines d'entre elles permettent à un attaquant de provoquer une élévat</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1030/">Multiples vulnérabilités dans le noyau Linux de Debian (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux de Debian. Elles permettent à un attaquant de provoquer une élévation de privilège</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1031/">Multiples vulnérabilités dans le noyau Linux de Debian LTS (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans le noyau Linux de Debian LTS. Certaines d'entre elles permettent à un attaquant de provoquer une</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1032/">Multiples vulnérabilités dans les produits IBM (14 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [14/08]<br />
+  De multiples vulnérabilités ont été découvertes dans les produits IBM. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de</li>
+<li><strong><a href="https://blog.ostraca.fr/blog/lire-une-revendication-de-fuite-de-donnees/">Fuite de données alléguée ou confirmée : comment vérifier ?</a></strong> — <code>sécurité</code> — <em>Journal du Hacker</em> — [13/08]</li>
+<li><strong><a href="https://blog.ostraca.fr/blog/fuite-bloctel-fin-demarchage-telephonique-2026/">Bloctel : une fuite de 3 millions de numéros à cinq jours de l'extinction du service</a></strong> — <code>sécurité</code> — <em>Journal du Hacker</em> — [13/08]</li>
+<li><strong><a href="https://erreur403.fr/p/erreur-403-89-0-day-windows-exploit-e-par-lazarus-dans-operation-dream-job/">Actualité Cybersécurité de la semaine du 10/08/2026</a></strong> — <code>sécurité</code> — <em>Journal du Hacker</em> — [13/08]<br />
+  Erreur 403 | #89 - 0-day Windows exploitée par Lazarus dans Operation Dream Job Patch Tuesday à 418 vulnérabilités dont une 0-day Windows exploite</li>
+<li><strong><a href="https://thehackernews.com/2026/08/attackers-exploit-sharepoint.html">Attackers Exploit SharePoint Authentication Bypass After Public PoC Release</a></strong> — <code>sécurité/cyber</code> — <em>The Hacker News</em> — [13/08]<br />
+  Threat actors have begun to exploit a newly disclosed Microsoft SharePoint vulnerability following the release of a proof-of-concept (PoC) code. The v</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1011/">Multiples vulnérabilités dans Progress MOVEit WAF (13 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [13/08]<br />
+  De multiples vulnérabilités ont été découvertes dans Progress MOVEit WAF. Certaines d'entre elles permettent à un attaquant de provoquer une exécution</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1012/">Multiples vulnérabilités dans Wireshark (13 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [13/08]<br />
+  De multiples vulnérabilités ont été découvertes dans Wireshark. Elles permettent à un attaquant de provoquer un déni de service.</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1013/">Multiples vulnérabilités dans GitLab (13 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [13/08]<br />
+  De multiples vulnérabilités ont été découvertes dans GitLab. Certaines d'entre elles permettent à un attaquant de provoquer une élévation de privilège</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1014/">Multiples vulnérabilités dans les produits Palo Alto Networks (13 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [13/08]<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Palo Alto Networks. Certaines d'entre elles permettent à un attaquant de provoquer u</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1015/">Multiples vulnérabilités dans les produits Fortinet (13 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [13/08]<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Fortinet. Certaines d'entre elles permettent à un attaquant de provoquer une exécuti</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1016/">Vulnérabilité dans les produits Foxit (13 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [13/08]<br />
+  Une vulnérabilité a été découverte dans les produits Foxit. Elle permet à un attaquant de provoquer une atteinte à l'intégrité des données.</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1017/">Multiples vulnérabilités dans les produits Adobe (13 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [13/08]<br />
+  De multiples vulnérabilités ont été découvertes dans les produits Adobe. Certaines d'entre elles permettent à un attaquant de provoquer une exécution</li>
+<li><strong><a href="https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1018/">Vulnérabilité dans WordPress (13 août 2026)</a></strong> — <code>sécurité/CERT-FR</code> — <em>CERT-FR Avis</em> — [13/08]<br />
+  Une vulnérabilité a été découverte dans WordPress. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.</li>
+</ul>
+<hr />
+</section><footer class="sources"><h3 id="sources-consultees">Sources consultées</h3>
+<ul>
+<li><a href="https://www.journalduhacker.net">Journal du Hacker</a> — Agrégateur communautaire de news tech francophones</li>
+<li><a href="https://www.lemondeinformatique.fr">Le Monde Informatique</a> — Actualités IT professionnelles - infrastructure, sécurité, cloud</li>
+<li><a href="https://www.jenkins.io">Jenkins Blog</a> — Blog officiel Jenkins - actualités et nouvelles versions</li>
+<li><a href="https://www.sonarsource.com">SonarQube Releases</a> — Nouvelles versions SonarQube (GitHub releases)</li>
+<li><a href="https://about.gitlab.com">GitLab Blog</a> — Blog officiel GitLab - fonctionnalités et nouvelles versions</li>
+<li><a href="https://goharbor.io">Harbor Releases</a> — Nouvelles versions Harbor - registry de conteneurs CNCF</li>
+<li><a href="https://esante.gouv.fr">Agence du Numérique en Santé</a> — ANS - actualités numérique en santé, interopérabilité, HDS</li>
+<li><a href="https://www.technologyreview.com">MIT Technology Review IA</a> — Analyses IA du MIT Technology Review</li>
+<li><a href="https://techcrunch.com">TechCrunch (alt)</a> — Version feedburner (plus stable)</li>
+<li><a href="https://dev.to">DEV Community</a> — Articles de développeurs, retours d'expérience et tutoriels</li>
+<li><a href="https://opensource.org">Open Source Initiative</a> — Actualités et références autour de l'open source</li>
+<li><a href="https://thehackernews.com">The Hacker News</a> — Actualités cybersécurité et vulnérabilités</li>
+<li><a href="https://www.cert.ssi.gouv.fr">CERT-FR Alertes</a> — Alertes de sécurité ANSSI - vulnérabilités critiques</li>
+<li><a href="https://www.cert.ssi.gouv.fr">CERT-FR Avis</a> — Avis de sécurité ANSSI - mises à jour recommandées</li>
+</ul>
+</footer><h3 id="erreurs-de-collecte">Erreurs de collecte</h3>
+<ul>
+<li>Harbor Releases - HTTP 403 with UA=Mozilla/5.0 (Windows NT 10.0;</li>
+</ul>
+</div></body></html>

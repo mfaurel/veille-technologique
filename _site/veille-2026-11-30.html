@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veille tech — 2026-11-30</title>
+<style>
+:root {
+  --bg:#f6f7f9; --card:#fff; --fg:#1f2430; --muted:#667085; --line:#e4e7ec;
+  --accent:#2563eb; --th:#f2f4f7;
+  --crit:#d92d20; --crit-bg:#fef3f2;
+  --high:#dc6803; --high-bg:#fffaeb;
+  --med:#a16207;  --med-bg:#fefce8;
+  --info:#667085; --info-bg:#f2f4f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1117; --card:#171a22; --fg:#e6e8ee; --muted:#98a2b3; --line:#2a2f3a;
+    --accent:#6ea8ff; --th:#1e222c;
+    --crit:#ff6b60; --crit-bg:#2a1513;
+    --high:#ffa94d; --high-bg:#2a1f10;
+    --med:#e3c04d;  --med-bg:#26220f;
+    --info:#98a2b3; --info-bg:#1e222c;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg);
+  color:var(--fg); line-height:1.55; }
+.container { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 4rem; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.back { display:inline-block; margin-bottom:1rem; font-size:.9rem; }
+
+h1 { font-size:1.7rem; margin:.25rem 0 .5rem; }
+h2 { font-size:1.3rem; margin:2.2rem 0 .8rem; padding-bottom:.35rem; border-bottom:2px solid var(--line);
+  scroll-margin-top:4rem; }
+h3 { font-size:1.02rem; margin:1.4rem 0 .5rem; }
+p { margin:.5rem 0; }
+hr { border:none; border-top:1px solid var(--line); margin:2rem 0; }
+strong { font-weight:600; }
+em { color:var(--muted); font-style:normal; }
+
+blockquote { margin:.5rem 0 1rem; padding:.5rem .9rem; background:var(--card);
+  border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; color:var(--muted); }
+
+ul { margin:.4rem 0 .4rem 1.3rem; }
+li { margin:.4rem 0; }
+
+/* navigation par thème */
+nav.toc { position:sticky; top:0; z-index:5; display:flex; gap:.4rem; flex-wrap:wrap;
+  padding:.6rem 0; margin-bottom:.5rem; background:var(--bg); border-bottom:1px solid var(--line); }
+nav.toc a { padding:.25rem .7rem; font-size:.85rem; background:var(--card);
+  border:1px solid var(--line); border-radius:999px; color:var(--fg); }
+nav.toc a:hover { border-color:var(--accent); text-decoration:none; }
+
+/* cartes par thème */
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:.3rem 1.2rem 1rem; margin-top:1.4rem; }
+section.card > h2 { border:none; margin:.8rem 0 .4rem; padding:0; }
+section.card h3 { margin:1.2rem 0 .3rem; padding-bottom:.25rem; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+section.card > ul { list-style:none; margin:.4rem 0; }
+section.card > ul > li, section.card h3 + ul > li { padding:.55rem 0; border-bottom:1px solid var(--line); margin:0; }
+section.card ul > li:last-child { border-bottom:none; }
+section.card .table-wrap { background:transparent; }
+section.retenir { border-left:4px solid var(--crit); }
+section.retenir > ul > li { border-bottom:none; padding:.3rem 0; }
+footer.sources { margin-top:1.5rem; color:var(--muted); font-size:.85rem; }
+footer.sources h3 { font-size:.85rem; margin:0 0 .3rem; }
+
+/* tableaux */
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card);
+  margin:.5rem 0 1rem; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th { background:var(--th); text-align:left; font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.03em; color:var(--muted); white-space:nowrap; }
+th, td { padding:.55rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:var(--th); }
+
+/* niveaux de criticité */
+section.sev { margin:1rem 0 1.4rem; }
+section.card section.sev > h3 { text-transform:none; letter-spacing:0; border:none; }
+section.sev > h3 { display:inline-block; padding:.25rem .8rem; border-radius:999px; font-size:.95rem; margin:0 0 .3rem; }
+section.sev-crit > h3 { background:var(--crit-bg); color:var(--crit); }
+section.sev-high > h3 { background:var(--high-bg); color:var(--high); }
+section.sev-med  > h3 { background:var(--med-bg);  color:var(--med); }
+section.sev-info > h3 { background:var(--info-bg); color:var(--info); }
+section.sev-crit .table-wrap { border-left:4px solid var(--crit); }
+section.sev-high .table-wrap { border-left:4px solid var(--high); }
+section.sev-med  .table-wrap { border-left:4px solid var(--med); }
+section.sev-info .table-wrap { border-left:4px solid var(--info); }
+
+/* score CVSS */
+.cvss { display:inline-block; min-width:2.6rem; text-align:center; padding:.1rem .45rem; border-radius:6px;
+  font-weight:700; font-variant-numeric:tabular-nums; }
+.cvss-c { background:var(--crit); color:#fff; }
+.cvss-h { background:var(--high); color:#fff; }
+.cvss-m { background:var(--med-bg); color:var(--med); border:1px solid var(--med); }
+.cvss-l { background:var(--info-bg); color:var(--info); }
+.cvss-na { color:var(--muted); }
+
+/* page d'index */
+header { border-bottom:2px solid var(--line); padding-bottom:1rem; margin-bottom:1.5rem; }
+header h1 { color:var(--accent); }
+header p { color:var(--muted); font-size:.9rem; }
+.report-list { list-style:none; margin:0; }
+.report-list a { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; background:var(--card);
+  border:1px solid var(--line); border-radius:8px; color:var(--fg); }
+.report-list a:hover { border-color:var(--accent); text-decoration:none; }
+.report-list .date { font-weight:600; color:var(--accent); min-width:7rem; }
+.report-list .count { margin-left:auto; font-size:.8rem; color:var(--muted); }
+
+@media (max-width:640px) { h1 { font-size:1.4rem; } th, td { padding:.45rem .5rem; } }
+</style>
+</head>
+<body><div class="container">
+<a class="back" href="index.html">← Retour</a>
+<nav class="toc"><a href="#a-retenir">🎯 À retenir</a><a href="#securite">🛡️ Sécurité</a><a href="#forge-logicielle">🧰 Forge logicielle</a><a href="#sante-numerique">🏥 Santé numérique</a><a href="#intelligence-artificielle">🤖 Intelligence Artificielle</a><a href="#it-decideurs">🏢 IT &amp; Décideurs</a><a href="#dev-open-source">💻 Dev &amp; Open Source</a></nav><h1 id="veille-tech-lundi-30-novembre-2026">Veille Tech — lundi 30 novembre 2026</h1>
+<blockquote>
+<p>84 articles · 14 sources · du 26/11 au 30/11 (4 derniers jours)<br />
+ℹ️ <code>skills/veille/stack.txt</code> est absent du dépôt : le repérage 🎯 s'appuie sur les produits cités dans la consigne (Jenkins, GitLab, SonarQube, Harbor). <strong>GitLab est concerné</strong> cette semaine.<br />
+ℹ️ Les avis CERT-FR consultés ne publient pas de score CVSS : <code>n/c</code> quand le score n'est pas dans le titre ou la description.</p>
+</blockquote>
+<section class="card retenir"><h2 id="a-retenir">🎯 À retenir</h2>
+<ul>
+<li>🟠 <strong>GitLab CE/EE 🎯</strong> : 15 CVE (RCE, DoS, fuite de données), correctifs 19.0.12 / 19.1.11 / 19.2.11 / 19.3.10 / 19.4.11 — à planifier.</li>
+<li>🔴 <strong>Drupal core</strong> : CVE-2026-136716, contournement de la politique de sécurité activement exploité ; correctif à appliquer sans délai.</li>
+<li>🔴 <strong>Cacti</strong> : zero-day non corrigé, RCE en 4 requêtes HTTP via l'accès invité ; CISA ajoute aussi 10 failles exploitées (Mitel, Juniper, Vates, Danfoss) au KEV.</li>
+<li>⚪ <strong>Incident marquant</strong> : 1Password (vol de données clients et de code source via GitHub) ; SAP, AFP et FIFA également touchés.</li>
+<li>🤖 <strong>Premières cyberattaques par agents IA</strong> confirmées en Suisse (infrastructures critiques) ; OpenAI fusionne Chat et Work.</li>
+</ul>
+</section><section class="card"><h2 id="securite">🛡️ Sécurité</h2>
+<p>🔴 3 · 🟠 12 · 🟡 2 · ⚪ 19</p>
+<section class="sev sev-crit"><h3 id="critique">🔴 Critique</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outil impacté</th>
+<th>CVE</th>
+<th>CVSS</th>
+<th>Impact</th>
+<th>Exploitée</th>
+<th>Correctif</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Drupal core</strong></td>
+<td>CVE-2026-136716</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>Contournement de la politique de sécurité / prise de contrôle du site</td>
+<td>🔥 exploitée (selon Drupal)</td>
+<td>?</td>
+<td><a href="https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html">THN</a> · <a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1623/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Cacti</strong></td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE en 4 requêtes HTTP via l'accès invité (zero-day)</td>
+<td>🧪 détails publics</td>
+<td>❌ non corrigé</td>
+<td><a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Mitel, Juniper, Vates, Danfoss</strong> (10 failles)</td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>Failles ajoutées au catalogue CISA KEV</td>
+<td>🔥 CISA KEV</td>
+<td>?</td>
+<td><a href="https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html">THN</a></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sev sev-high"><h3 id="elevee">🟠 Élevée</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outil impacté</th>
+<th>CVE</th>
+<th>CVSS</th>
+<th>Impact</th>
+<th>Exploitée</th>
+<th>Correctif</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GitLab CE/EE</strong> 🎯 (&lt; 19.0.12, 19.1.11, 19.2.11, 19.3.10, 19.4.11)</td>
+<td>15 CVE (ex. CVE-2026-105437, CVE-2026-107633)</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE, DoS, fuite de données, contournement de sécurité</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1624/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Veeam</strong></td>
+<td>5 CVE (ex. CVE-2026-113425)</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>Exécution de code arbitraire à distance</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1629/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Tenable</strong></td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE, élévation de privilèges, injection SQL, XSS, DoS</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1625/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>SolarWinds Serv-U</strong></td>
+<td>35 CVE (ex. CVE-2026-123165)</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE, élévation de privilèges, contournement, DoS</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1634/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>MongoDB</strong></td>
+<td>21 CVE</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE, élévation de privilèges, CSRF, DoS</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1633/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Synology DSM / DSM Enterprise</strong></td>
+<td>7 CVE (ex. CVE-2026-115560)</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>Exécution de code arbitraire à distance</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1630/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Linux (Red Hat, SUSE, Debian, Debian LTS)</strong></td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE, élévation de privilèges, contournement, DoS</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1636/">RH</a> · <a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1637/">SUSE</a> · <a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1638/">Debian</a> · <a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1639/">Debian LTS</a></td>
+</tr>
+<tr>
+<td><strong>IBM (plusieurs produits)</strong></td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE, XSS, contournement, DoS</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1640/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>HPE Aruba Networking Airwave</strong></td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE, élévation de privilèges, injection SQL, XSS</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1628/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>FreeRADIUS</strong></td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>Exécution de code arbitraire, contournement, fuite de données</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1632/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>SPIP</strong></td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>Exécution de code arbitraire, CSRF, fuite de données</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1635/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Xen</strong></td>
+<td>3 CVE</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>Élévation de privilèges, DoS, fuite de données</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1631/">CERT-FR</a></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sev sev-med"><h3 id="moderee">🟡 Modérée</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Impact</th>
+<th>CVSS</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NetApp</strong></td>
+<td>DoS, atteinte à l'intégrité et à la confidentialité</td>
+<td><span class="cvss-na">n/c</span></td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1626/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Mattermost Server</strong></td>
+<td>Impact non précisé par l'éditeur</td>
+<td><span class="cvss-na">n/c</span></td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1627/">CERT-FR</a></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sev sev-info"><h3 id="incidents-menaces-veille">⚪ Incidents, menaces &amp; veille</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Sujet</th>
+<th>Résumé</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28/11</td>
+<td>pCloud Pass</td>
+<td>Attaque confirmée : exposition d'adresses e-mail et tentatives de connexion.</td>
+<td><a href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html">THN</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Campagne d'espionnage en mer de Chine méridionale</td>
+<td>Un groupe lié au Vietnam vise armées, gouvernements et parlements d'Asie du Sud-Est.</td>
+<td><a href="https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html">THN</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Vinci RAT via Microsoft Store</td>
+<td>Une application du Store distribue un RAT de contrôle à distance.</td>
+<td><a href="https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html">THN</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Q-Dir et DesktopOK piégés</td>
+<td>Attaque de chaîne d'approvisionnement : installeurs officiels modifiés pour livrer un malware d'accès distant.</td>
+<td><a href="https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html">THN</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Suisse : attaques assistées par IA</td>
+<td>Premières intrusions confirmées par agents IA chez des opérateurs d'infrastructures critiques.</td>
+<td><a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html">THN</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>SAP</td>
+<td>Soupçons d'accès au code source sur GitHub après une cyberattaque.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-chez-sap-des-soupcons-d-acces-au-code-source-sur-github">LMI</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>AFP</td>
+<td>AFP Forum mise hors ligne après une cyberattaque.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-contre-l-afp-la-plateforme-afp-forum-mise-hors-ligne">LMI</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Binance</td>
+<td>Retraits rétablis après le piratage de 6,3 Md$ de crypto-actifs.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/binance-retablit-les-retraits-apres-le-piratage-de-6-3-md-de-crypto-actifs">LMI</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>MiniMax / Talkie</td>
+<td>Soupçons d'exposition de données ; Apple retire l'application de l'App Store.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/minimax-vise-par-des-soupcons-d-exposition-de-donnees-apple-retire">LMI</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Cyberattaques en série</td>
+<td>Les systèmes IT sous pression face à l'enchaînement des attaques.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-en-serie-es-systemes-it-sous-pression">LMI</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Agents IA et cloud</td>
+<td>Les agents IA prennent le contrôle du cloud plus vite que les entreprises ne sécurisent leurs accès.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-les-agents-ia-prennent-l">LMI</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>ThreatsDay</td>
+<td>10 M de services NGINX à risque, plus de 250 extensions malveillantes, détournement de serveurs IA.</td>
+<td><a href="https://thehackernews.com/2026/11/threatsday-250-rogue-extensions-10m.html">THN</a></td>
+</tr>
+<tr>
+<td>27/11</td>
+<td>Veille sécurité</td>
+<td>Comment garder une vision de sécurité à jour face à des attaquants qui vont à vitesse IA.</td>
+<td><a href="https://thehackernews.com/2026/11/how-to-keep-your-security-picture.html">THN</a></td>
+</tr>
+<tr>
+<td>26/11</td>
+<td>1Password</td>
+<td>Intrusion via un compte GitHub : vol de données clients et de code source.</td>
+<td><a href="https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html">THN</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/1password-victime-d-une-intrusion-via-github">LMI</a></td>
+</tr>
+<tr>
+<td>26/11</td>
+<td>PolinRider</td>
+<td>Plus de 7 600 dépôts GitHub empoisonnés par un groupe lié à la Corée du Nord.</td>
+<td><a href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html">THN</a></td>
+</tr>
+<tr>
+<td>26/11</td>
+<td>Paquets NuGet malveillants</td>
+<td>13 paquets déguisés en tests de recrutement .NET livrent des malwares.</td>
+<td><a href="https://thehackernews.com/2026/11/13-malicious-nuget-packages-turn-fake.html">THN</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/de-faux-tests-de-recrutement-ciblent-les-developpeurs-net-via-nuget">LMI</a></td>
+</tr>
+<tr>
+<td>26/11</td>
+<td>FIFA</td>
+<td>Confirmation du vol de données personnelles et professionnelles.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-la-fifa-confirme-le-vol-de-donnees-personnelles-et-professionn">LMI</a></td>
+</tr>
+<tr>
+<td>26/11</td>
+<td>Artex</td>
+<td>Les cyberattaquants intensifient l'usage d'agents IA offensifs.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/artex-les-cyberattaquants-intensifient-l-utilisation-d-agents-ia-offensifs">LMI</a></td>
+</tr>
+<tr>
+<td>26/11</td>
+<td>Kits de phishing</td>
+<td>Panorama des kits et techniques qui contournent les contrôles de sécurité.</td>
+<td><a href="https://thehackernews.com/2026/11/most-wanted-phishing-kits-and.html">THN</a></td>
+</tr>
+<tr>
+<td>26/11</td>
+<td>Erreur 403 #103</td>
+<td>Premières cyberattaques par agents IA et cap des 100 000 CVE franchi.</td>
+<td><a href="https://newsletter.erreur403.fr/p/erreur-403-103-premieres-cyberattaques-par-agents-ia-et-le-cap-des-100-000-cve-franchis">JDH</a></td>
+</tr>
+</tbody>
+</table></div>
+</section></section><section class="card"><h2 id="forge-logicielle">🧰 Forge logicielle</h2>
+<p>Aucun article Jenkins, SonarQube, Harbor ou GitLab Blog sur la période (la seule actualité GitLab est l'avis de sécurité ci-dessus).</p>
+</section><section class="card"><h2 id="sante-numerique">🏥 Santé numérique</h2>
+<ul>
+<li><strong><a href="https://esante.gouv.fr/actualites/numerique-en-sante-l-ans-l-ecoute-des-acteurs-reunionnais">Numérique en santé : l'ANS à l'écoute des acteurs réunionnais</a></strong> — <em>ANS</em> · 26/11</li>
+<li><strong><a href="https://esante.gouv.fr/actualites/participez-la-concertation-sur-la-doctrine-du-numerique-en-sante-2027">Participez à la concertation sur la doctrine du numérique en santé 2027</a></strong> — <em>ANS</em> · 26/11<br />
+  Concertation ouverte pour contribuer à la doctrine du numérique en santé 2027.</li>
+<li><strong><a href="https://esante.gouv.fr/agenda/challenge-cac-companies-against-cancer-2026">Challenge CAC Companies Against Cancer 2026</a></strong> — <em>ANS</em> · 26/11</li>
+<li><strong><a href="https://esante.gouv.fr/agenda/universite-de-la-e-sante">Université de la e-santé</a></strong> — <em>ANS</em> · 26/11</li>
+</ul>
+</section><section class="card"><h2 id="intelligence-artificielle">🤖 Intelligence Artificielle</h2>
+<h3 id="ia-agents-en-entreprise">IA &amp; agents en entreprise</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/openai-fusionne-chat-et-work-avec-des-quotas-partages-des-decembre">OpenAI fusionne Chat et Work, avec des quotas partagés dès décembre</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/perplexity-lance-time-machine-pour-faire-explorer-le-web-passe-aux-agents-ia">Perplexity lance Time Machine pour faire explorer le Web passé aux agents IA</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/infrastructure-cloud/le-groupement-mousquetaires-choisi-anthropic-pour-deployer-l-ia-dans-500-">Le groupement Mousquetaires choisit Anthropic pour déployer l'IA dans 500 points de vente</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/agents-ia-anthropic-mesure-les-risques-de-sortie-des-sandbox-avec-siren">Agents IA : Anthropic mesure les risques de sortie des sandbox avec Siren</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/applications-developpement/google-imagine-une-chaine-tv-generee-par-ia-ou-le-telespectateur-devie">Google imagine une chaîne TV générée par IA où le téléspectateur devient acteur</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+<li><strong><a href="https://tferdinand.net/ai-fatigue-workslop-tokenmaxxing/">AI Fatigue : quand la productivité des uns devient la charge cognitive des autres</a></strong> — <em>Journal du Hacker</em> · 29/11</li>
+<li><strong><a href="https://blog.ght1pc9kc.fr/2026/votre-agent-ia-ne-devrait-pas-pouvoir-faire-planter-votre-pc/">Votre agent IA ne devrait pas pouvoir faire planter votre PC</a></strong> — <em>Journal du Hacker</em> · 29/11</li>
+</ul>
+<h3 id="cloud-infra">Cloud &amp; infra</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/ia-de-5-milliards-de-tokens-par-seconde-en-2026-a-317-milliards-en-2030-selon-sandi">IA : de 5 milliards de tokens par seconde en 2026 à 317 milliards en 2030, selon Sandisk</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/alon-horev-vast-data-notre-travai">Alon Horev (VAST Data) : simplifier la pile technologique de l'IA avec Nvidia</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/infrastructure-cloud/dell-defend-la-solidite-de-ses-132-3-milliards-de-dollars-de-commandes-de-s">Dell défend la solidité de ses 132,3 milliards de dollars de commandes de serveurs IA</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+</ul>
+</section><section class="card"><h2 id="it-decideurs">🏢 IT &amp; Décideurs</h2>
+<h3 id="marches-ma">Marchés &amp; M&amp;A</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/it-direction/sap-prepare-plus-de-10-000-suppressions-de-postes">SAP prépare plus de 10 000 suppressions de postes</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/it-direction/korben-leve-10-2-m-pour-developper-sa-plateforme-logicielle-dediee-a-la-robotique">KORBEN lève 10,2 M€ pour sa plateforme logicielle dédiée à la robotique</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/it-direction/bnp-paribas-prend-le-controle-de-mucho-specialiste-des-avantages-salaries">BNP Paribas prend le contrôle de Mūcho, spécialiste des avantages salariés</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/choose-france-les-data-centers-au-c-ur-des-investissements-dans-le-numerique">Choose France : les data centers au cœur des investissements dans le numérique</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/infrastructure-cloud/spacex-autorise-a-deployer-jusqu-a-un-million-de-satellites-pour-des-">SpaceX autorisé à déployer jusqu'à un million de satellites pour des datacenters spatiaux</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+</ul>
+<h3 id="reglementation-souverainete">Réglementation &amp; souveraineté</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/le-royaume-uni-rejette-une-petition-reclamant-l-inter">Le Royaume-Uni rejette une pétition contre de nouveaux datacenters dédiés à l'IA</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/applications-developpement/x-lance-son-premier-controle-parental-pour-encadrer-les-usages-des-adolescent">X lance son premier contrôle parental pour encadrer les usages des adolescents</a></strong> — <em>Le Monde Informatique</em> · 27/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/les-lunettes-meta-dans-le-viseur-de-la-justice-neerlandaise">Les lunettes Meta dans le viseur de la justice néerlandaise</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/rgpd-le-registre-allege-pour-les-entreprises-de-moins-de-1-000-salaries">RGPD : le registre allégé pour les entreprises de moins de 1 000 salariés</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/quantum-act-7-choses-a-savoir-sur-le-projet-europeen-pour-les-technologies-quantiqu">Quantum Act : 7 choses à savoir sur le projet européen pour les technologies quantiques</a></strong> — <em>Le Monde Informatique</em> · 26/11</li>
+</ul>
+</section><section class="card"><h2 id="dev-open-source">💻 Dev &amp; Open Source</h2>
+<ul>
+<li><a href="https://opensource.org/blog/ato-2026-is-open-source-dying-short-film-and-open-discussion">ATO 2026: Is Open Source Dying? Short film and open discussion</a> — <em>OSI</em> · 26/11</li>
+<li><a href="https://www.camilleroux.com/claude-code-dbdelve-rustrak-veille-84/">Veille 84 - 40 actus qu'il ne fallait pas rater cette semaine</a> — <em>Journal du Hacker</em> · 27/11</li>
+<li><a href="https://www.rudeops.com/portraits/killian-larcher">Portrait de Killian Larcher, cofondateur de Portabase</a> — <em>Journal du Hacker</em> · 29/11</li>
+<li><a href="https://jurojin.net/cest-quoi-la-domotique/">La domotique, c'est quoi : protocoles, cloud ou local, et premiers pas</a> — <em>Journal du Hacker</em> · 26/11</li>
+<li><a href="https://framablog.org/2026/11/26/framaspeak-de-loral-a-lecrit-sans-les-mains/">Framaspeak : de l'oral à l'écrit, sans les mains</a> — <em>Journal du Hacker</em> · 26/11</li>
+<li><a href="https://dev.to/vikram1318/a-delete-with-no-where-deletes-every-row-and-it-passes-code-review-bap">A DELETE with no WHERE deletes every row — and it passes code review</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/qnayds_seo_437919f6928c2d/owasp-zap-vs-burp-suite-whats-the-difference-3n1j">OWASP ZAP vs Burp Suite: What's the Difference?</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/marxjenes/ai-testing-tools-for-cicd-which-kind-fits-your-stack-57cb">AI Testing Tools for CI/CD: Which Kind Fits Your Stack</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/da_faq/build-a-rag-chatbot-platform-with-react-node-8am">Build a RAG Chatbot Platform with React &amp; Node</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/beatapi_io/we-pointed-our-open-source-ai-cmo-at-our-own-site-first-the-architecture-behind-beatcmo-5015">We Pointed Our Open-Source AI CMO at Our Own Site First: The Architecture Behind BeatCMO</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/wasabi_hu_d2b4b4d9b9f6bda/catching-silent-ai-citation-hallucinations-with-zero-dependency-deterministic-verificat">Catching Silent AI Citation Hallucinations With Zero-Dependency Deterministic Verification</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/jaxxchen003/building-an-offline-bank-statement-pdf-to-excel-engine-in-browser-r">Building an Offline Bank Statement PDF-to-Excel Engine in Browser RAM</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/signalkin/python-leads-tech-hiring-in-dach-785-open-jobs-at-247-employers-2mfd">Python leads tech hiring in DACH: 785 open jobs at 247 employers</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/ryanjordan/10-million-character-ai-memory-benchmark-and-eliminated-hallucinations-cut-token-cost-and-compute-3kh5">10-million-character AI memory benchmark and eliminated hallucinations</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/shilika/how-to-repurpose-tweets-into-blog-posts-and-linkedin-articles-1m7d">How to Repurpose Tweets Into Blog Posts and LinkedIn Articles</a> — <em>DEV</em> · 30/11</li>
+<li><a href="https://dev.to/sardaranamullahshad/calculating-zakat-on-gold-in-pakistan-with-a-free-keyless-json-api-1l7o">Calculating zakat on gold in Pakistan with a free, keyless JSON API</a> — <em>DEV</em> · 30/11</li>
+</ul>
+<hr />
+</section><footer class="sources"><h3 id="sources-consultees">Sources consultées</h3>
+<p>14 sources : Journal du Hacker · Le Monde Informatique · Jenkins Blog · SonarQube Releases · GitLab Blog · Harbor Releases · Agence du Numérique en Santé · MIT Technology Review IA · TechCrunch (alt) · DEV Community · Open Source Initiative · The Hacker News · CERT-FR Alertes · CERT-FR Avis</p></footer>
+</div></body></html>

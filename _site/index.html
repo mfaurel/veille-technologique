@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veille Technologique</title>
+<style>
+:root {
+  --bg:#f6f7f9; --card:#fff; --fg:#1f2430; --muted:#667085; --line:#e4e7ec;
+  --accent:#2563eb; --th:#f2f4f7;
+  --crit:#d92d20; --crit-bg:#fef3f2;
+  --high:#dc6803; --high-bg:#fffaeb;
+  --med:#a16207;  --med-bg:#fefce8;
+  --info:#667085; --info-bg:#f2f4f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1117; --card:#171a22; --fg:#e6e8ee; --muted:#98a2b3; --line:#2a2f3a;
+    --accent:#6ea8ff; --th:#1e222c;
+    --crit:#ff6b60; --crit-bg:#2a1513;
+    --high:#ffa94d; --high-bg:#2a1f10;
+    --med:#e3c04d;  --med-bg:#26220f;
+    --info:#98a2b3; --info-bg:#1e222c;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg);
+  color:var(--fg); line-height:1.55; }
+.container { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 4rem; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.back { display:inline-block; margin-bottom:1rem; font-size:.9rem; }
+
+h1 { font-size:1.7rem; margin:.25rem 0 .5rem; }
+h2 { font-size:1.3rem; margin:2.2rem 0 .8rem; padding-bottom:.35rem; border-bottom:2px solid var(--line);
+  scroll-margin-top:4rem; }
+h3 { font-size:1.02rem; margin:1.4rem 0 .5rem; }
+p { margin:.5rem 0; }
+hr { border:none; border-top:1px solid var(--line); margin:2rem 0; }
+strong { font-weight:600; }
+em { color:var(--muted); font-style:normal; }
+
+blockquote { margin:.5rem 0 1rem; padding:.5rem .9rem; background:var(--card);
+  border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; color:var(--muted); }
+
+ul { margin:.4rem 0 .4rem 1.3rem; }
+li { margin:.4rem 0; }
+
+/* navigation par thème */
+nav.toc { position:sticky; top:0; z-index:5; display:flex; gap:.4rem; flex-wrap:wrap;
+  padding:.6rem 0; margin-bottom:.5rem; background:var(--bg); border-bottom:1px solid var(--line); }
+nav.toc a { padding:.25rem .7rem; font-size:.85rem; background:var(--card);
+  border:1px solid var(--line); border-radius:999px; color:var(--fg); }
+nav.toc a:hover { border-color:var(--accent); text-decoration:none; }
+
+/* cartes par thème */
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:.3rem 1.2rem 1rem; margin-top:1.4rem; }
+section.card > h2 { border:none; margin:.8rem 0 .4rem; padding:0; }
+section.card h3 { margin:1.2rem 0 .3rem; padding-bottom:.25rem; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+section.card > ul { list-style:none; margin:.4rem 0; }
+section.card > ul > li, section.card h3 + ul > li { padding:.55rem 0; border-bottom:1px solid var(--line); margin:0; }
+section.card ul > li:last-child { border-bottom:none; }
+section.card .table-wrap { background:transparent; }
+section.retenir { border-left:4px solid var(--crit); }
+section.retenir > ul > li { border-bottom:none; padding:.3rem 0; }
+footer.sources { margin-top:1.5rem; color:var(--muted); font-size:.85rem; }
+footer.sources h3 { font-size:.85rem; margin:0 0 .3rem; }
+
+/* tableaux */
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card);
+  margin:.5rem 0 1rem; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th { background:var(--th); text-align:left; font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.03em; color:var(--muted); white-space:nowrap; }
+th, td { padding:.55rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:var(--th); }
+
+/* niveaux de criticité */
+section.sev { margin:1rem 0 1.4rem; }
+section.card section.sev > h3 { text-transform:none; letter-spacing:0; border:none; }
+section.sev > h3 { display:inline-block; padding:.25rem .8rem; border-radius:999px; font-size:.95rem; margin:0 0 .3rem; }
+section.sev-crit > h3 { background:var(--crit-bg); color:var(--crit); }
+section.sev-high > h3 { background:var(--high-bg); color:var(--high); }
+section.sev-med  > h3 { background:var(--med-bg);  color:var(--med); }
+section.sev-info > h3 { background:var(--info-bg); color:var(--info); }
+section.sev-crit .table-wrap { border-left:4px solid var(--crit); }
+section.sev-high .table-wrap { border-left:4px solid var(--high); }
+section.sev-med  .table-wrap { border-left:4px solid var(--med); }
+section.sev-info .table-wrap { border-left:4px solid var(--info); }
+
+/* score CVSS */
+.cvss { display:inline-block; min-width:2.6rem; text-align:center; padding:.1rem .45rem; border-radius:6px;
+  font-weight:700; font-variant-numeric:tabular-nums; }
+.cvss-c { background:var(--crit); color:#fff; }
+.cvss-h { background:var(--high); color:#fff; }
+.cvss-m { background:var(--med-bg); color:var(--med); border:1px solid var(--med); }
+.cvss-l { background:var(--info-bg); color:var(--info); }
+.cvss-na { color:var(--muted); }
+
+/* page d'index */
+header { border-bottom:2px solid var(--line); padding-bottom:1rem; margin-bottom:1.5rem; }
+header h1 { color:var(--accent); }
+header p { color:var(--muted); font-size:.9rem; }
+.report-list { list-style:none; margin:0; }
+.report-list a { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; background:var(--card);
+  border:1px solid var(--line); border-radius:8px; color:var(--fg); }
+.report-list a:hover { border-color:var(--accent); text-decoration:none; }
+.report-list .date { font-weight:600; color:var(--accent); min-width:7rem; }
+.report-list .count { margin-left:auto; font-size:.8rem; color:var(--muted); }
+
+@media (max-width:640px) { h1 { font-size:1.4rem; } th, td { padding:.45rem .5rem; } }
+</style>
+</head>
+<body><div class="container">
+
+
+<header>
+  <h1>Veille Technologique</h1>
+  <p>Rapports générés automatiquement — forge logicielle, IA, santé numérique, sécurité</p>
+</header>
+<ul class="report-list"><li><a href="veille-2026-12-09.html"><span class="date">2026-12-09</span><span>Rapport de veille</span><span class="count">101 articles</span></a></li>
+<li><a href="veille-2026-12-07.html"><span class="date">2026-12-07</span><span>Rapport de veille</span><span class="count">95 articles</span></a></li>
+<li><a href="veille-2026-12-03.html"><span class="date">2026-12-03</span><span>Rapport de veille</span><span class="count">115 articles</span></a></li>
+<li><a href="veille-2026-11-30.html"><span class="date">2026-11-30</span><span>Rapport de veille</span><span class="count">84 articles</span></a></li>
+<li><a href="veille-2026-11-26.html"><span class="date">2026-11-26</span><span>Rapport de veille</span><span class="count">119 articles</span></a></li>
+<li><a href="veille-2026-11-23.html"><span class="date">2026-11-23</span><span>Rapport de veille</span><span class="count">91 articles</span></a></li>
+<li><a href="veille-2026-11-19.html"><span class="date">2026-11-19</span><span>Rapport de veille</span><span class="count">100 articles</span></a></li>
+<li><a href="veille-2026-11-12.html"><span class="date">2026-11-12</span><span>Rapport de veille</span><span class="count">105 articles</span></a></li>
+<li><a href="veille-2026-11-09.html"><span class="date">2026-11-09</span><span>Rapport de veille</span><span class="count">63 articles</span></a></li>
+<li><a href="veille-2026-11-05.html"><span class="date">2026-11-05</span><span>Rapport de veille</span><span class="count">96 articles</span></a></li>
+<li><a href="veille-2026-10-29.html"><span class="date">2026-10-29</span><span>Rapport de veille</span><span class="count">94 articles</span></a></li>
+<li><a href="veille-2026-10-26.html"><span class="date">2026-10-26</span><span>Rapport de veille</span><span class="count">79 articles</span></a></li>
+<li><a href="veille-2026-10-22.html"><span class="date">2026-10-22</span><span>Rapport de veille</span><span class="count">96 articles</span></a></li>
+<li><a href="veille-2026-10-19.html"><span class="date">2026-10-19</span><span>Rapport de veille</span><span class="count">77 articles</span></a></li>
+<li><a href="veille-2026-10-15.html"><span class="date">2026-10-15</span><span>Rapport de veille</span><span class="count">87 articles</span></a></li>
+<li><a href="veille-2026-10-12.html"><span class="date">2026-10-12</span><span>Rapport de veille</span><span class="count">71 articles</span></a></li>
+<li><a href="veille-2026-10-08.html"><span class="date">2026-10-08</span><span>Rapport de veille</span><span class="count">93 articles</span></a></li>
+<li><a href="veille-2026-10-05.html"><span class="date">2026-10-05</span><span>Rapport de veille</span><span class="count">64 articles</span></a></li>
+<li><a href="veille-2026-10-01.html"><span class="date">2026-10-01</span><span>Rapport de veille</span><span class="count">70 articles</span></a></li>
+<li><a href="veille-2026-09-28.html"><span class="date">2026-09-28</span><span>Rapport de veille</span><span class="count">58 articles</span></a></li>
+<li><a href="veille-2026-09-24.html"><span class="date">2026-09-24</span><span>Rapport de veille</span><span class="count">85 articles</span></a></li>
+<li><a href="veille-2026-09-21.html"><span class="date">2026-09-21</span><span>Rapport de veille</span><span class="count">73 articles</span></a></li>
+<li><a href="veille-2026-09-17.html"><span class="date">2026-09-17</span><span>Rapport de veille</span><span class="count">84 articles</span></a></li>
+<li><a href="veille-2026-09-14.html"><span class="date">2026-09-14</span><span>Rapport de veille</span><span class="count">65 articles</span></a></li>
+<li><a href="veille-2026-09-07.html"><span class="date">2026-09-07</span><span>Rapport de veille</span><span class="count">67 articles</span></a></li>
+<li><a href="veille-2026-09-03.html"><span class="date">2026-09-03</span><span>Rapport de veille</span><span class="count">76 articles</span></a></li>
+<li><a href="veille-2026-08-31.html"><span class="date">2026-08-31</span><span>Rapport de veille</span><span class="count">54 articles</span></a></li>
+<li><a href="veille-2026-08-27.html"><span class="date">2026-08-27</span><span>Rapport de veille</span><span class="count">68 articles</span></a></li>
+<li><a href="veille-2026-08-24.html"><span class="date">2026-08-24</span><span>Rapport de veille</span><span class="count">64 articles</span></a></li>
+<li><a href="veille-2026-08-20.html"><span class="date">2026-08-20</span><span>Rapport de veille</span><span class="count">75 articles</span></a></li>
+<li><a href="veille-2026-08-17.html"><span class="date">2026-08-17</span><span>Rapport de veille</span><span class="count">50 articles</span></a></li>
+<li><a href="veille-2026-08-13.html"><span class="date">2026-08-13</span><span>Rapport de veille</span><span class="count">79 articles</span></a></li>
+<li><a href="veille-2026-08-10.html"><span class="date">2026-08-10</span><span>Rapport de veille</span><span class="count">69 articles</span></a></li>
+<li><a href="veille-2026-08-06.html"><span class="date">2026-08-06</span><span>Rapport de veille</span><span class="count">67 articles</span></a></li>
+<li><a href="veille-2026-08-03.html"><span class="date">2026-08-03</span><span>Rapport de veille</span><span class="count">68 articles</span></a></li>
+<li><a href="veille-2026-07-30.html"><span class="date">2026-07-30</span><span>Rapport de veille</span><span class="count">74 articles</span></a></li>
+<li><a href="veille-2026-07-27.html"><span class="date">2026-07-27</span><span>Rapport de veille</span><span class="count">75 articles</span></a></li>
+<li><a href="veille-2026-07-23.html"><span class="date">2026-07-23</span><span>Rapport de veille</span><span class="count">71 articles</span></a></li>
+<li><a href="veille-2026-07-20.html"><span class="date">2026-07-20</span><span>Rapport de veille</span><span class="count">64 articles</span></a></li>
+<li><a href="veille-2026-07-16.html"><span class="date">2026-07-16</span><span>Rapport de veille</span><span class="count">87 articles</span></a></li>
+<li><a href="veille-2026-07-13.html"><span class="date">2026-07-13</span><span>Rapport de veille</span><span class="count">73 articles</span></a></li>
+<li><a href="veille-2026-07-09.html"><span class="date">2026-07-09</span><span>Rapport de veille</span><span class="count">72 articles</span></a></li>
+<li><a href="veille-2026-07-06.html"><span class="date">2026-07-06</span><span>Rapport de veille</span><span class="count">51 articles</span></a></li>
+<li><a href="veille-2026-07-02.html"><span class="date">2026-07-02</span><span>Rapport de veille</span><span class="count">83 articles</span></a></li>
+<li><a href="veille-2026-06-29.html"><span class="date">2026-06-29</span><span>Rapport de veille</span><span class="count">51 articles</span></a></li>
+<li><a href="veille-2026-06-25.html"><span class="date">2026-06-25</span><span>Rapport de veille</span><span class="count">68 articles</span></a></li>
+<li><a href="veille-2026-06-22.html"><span class="date">2026-06-22</span><span>Rapport de veille</span><span class="count">64 articles</span></a></li>
+<li><a href="veille-2026-06-18.html"><span class="date">2026-06-18</span><span>Rapport de veille</span><span class="count">76 articles</span></a></li>
+<li><a href="veille-2026-06-15.html"><span class="date">2026-06-15</span><span>Rapport de veille</span><span class="count">65 articles</span></a></li>
+<li><a href="veille-2026-06-11.html"><span class="date">2026-06-11</span><span>Rapport de veille</span><span class="count">102 articles</span></a></li>
+<li><a href="veille-2026-06-08.html"><span class="date">2026-06-08</span><span>Rapport de veille</span><span class="count">62 articles</span></a></li>
+<li><a href="veille-2026-06-04.html"><span class="date">2026-06-04</span><span>Rapport de veille</span><span class="count">59 articles</span></a></li>
+<li><a href="veille-2026-06-01.html"><span class="date">2026-06-01</span><span>Rapport de veille</span><span class="count">51 articles</span></a></li>
+<li><a href="veille-2026-05-28.html"><span class="date">2026-05-28</span><span>Rapport de veille</span><span class="count">54 articles</span></a></li>
+<li><a href="veille-2026-05-25.html"><span class="date">2026-05-25</span><span>Rapport de veille</span><span class="count">64 articles</span></a></li>
+<li><a href="veille-2026-05-21.html"><span class="date">2026-05-21</span><span>Rapport de veille</span><span class="count">124 articles</span></a></li>
+<li><a href="veille-2026-05-18.html"><span class="date">2026-05-18</span><span>Rapport de veille</span><span class="count">93 articles</span></a></li>
+<li><a href="veille-2026-05-14.html"><span class="date">2026-05-14</span><span>Rapport de veille</span><span class="count">142 articles</span></a></li>
+<li><a href="veille-2026-05-11.html"><span class="date">2026-05-11</span><span>Rapport de veille</span><span class="count">60 articles</span></a></li>
+<li><a href="veille-2026-05-07.html"><span class="date">2026-05-07</span><span>Rapport de veille</span><span class="count">148 articles</span></a></li>
+<li><a href="veille-2026-05-04.html"><span class="date">2026-05-04</span><span>Rapport de veille</span><span class="count">109 articles</span></a></li>
+<li><a href="veille-2026-05-02.html"><span class="date">2026-05-02</span><span>Rapport de veille</span><span class="count">138 articles</span></a></li>
+</ul>
+</div></body></html>

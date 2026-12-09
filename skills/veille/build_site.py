@@ -58,10 +58,20 @@ nav.toc a { padding:.25rem .7rem; font-size:.85rem; background:var(--card);
   border:1px solid var(--line); border-radius:999px; color:var(--fg); }
 nav.toc a:hover { border-color:var(--accent); text-decoration:none; }
 
-/* "À retenir" */
-section.retenir { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--crit);
-  border-radius:8px; padding:.4rem 1.1rem .6rem; margin-top:1.2rem; }
-section.retenir h2 { border:none; margin:.6rem 0 .3rem; }
+/* cartes par thème */
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:.3rem 1.2rem 1rem; margin-top:1.4rem; }
+section.card > h2 { border:none; margin:.8rem 0 .4rem; padding:0; }
+section.card h3 { margin:1.2rem 0 .3rem; padding-bottom:.25rem; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+section.card > ul { list-style:none; margin:.4rem 0; }
+section.card > ul > li, section.card h3 + ul > li { padding:.55rem 0; border-bottom:1px solid var(--line); margin:0; }
+section.card ul > li:last-child { border-bottom:none; }
+section.card .table-wrap { background:transparent; }
+section.retenir { border-left:4px solid var(--crit); }
+section.retenir > ul > li { border-bottom:none; padding:.3rem 0; }
+footer.sources { margin-top:1.5rem; color:var(--muted); font-size:.85rem; }
+footer.sources h3 { font-size:.85rem; margin:0 0 .3rem; }
 
 /* tableaux */
 .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card);
@@ -75,6 +85,7 @@ tbody tr:hover { background:var(--th); }
 
 /* niveaux de criticité */
 section.sev { margin:1rem 0 1.4rem; }
+section.card section.sev > h3 { text-transform:none; letter-spacing:0; border:none; }
 section.sev > h3 { display:inline-block; padding:.25rem .8rem; border-radius:999px; font-size:.95rem; margin:0 0 .3rem; }
 section.sev-crit > h3 { background:var(--crit-bg); color:var(--crit); }
 section.sev-high > h3 { background:var(--high-bg); color:var(--high); }
@@ -114,6 +125,8 @@ SEV_CLASSES = {"🔴": "sev-crit", "🟠": "sev-high", "🟡": "sev-med", "⚪":
 def sanitize_md(text):
     """Nettoie le markdown produit par l'agent avant conversion."""
     text = re.sub(r"\[\]\([^)]*\)", "", text)  # liens vides [](url)
+    # liste collée à un paragraphe (sans ligne vide) : Python-Markdown ne la reconnaît pas
+    text = re.sub(r"^([^\s>|#-][^\n]*)\n(- )", r"\1\n\n\2", text, flags=re.MULTILINE)
     text = text.replace("<", "&lt;")            # le contenu des flux n'est pas fiable
     return text
 
@@ -134,24 +147,39 @@ def wrap_tables(h):
 
 
 def wrap_sections(h):
-    """Enveloppe chaque <h3> 🔴/🟠/🟡/⚪ et son contenu dans <section class="sev ...">,
-    et la section « À retenir » dans <section class="retenir">."""
+    """Chaque <h2> et son contenu forment une carte <section class="card">
+    (« À retenir » : classe retenir). Dans la carte, chaque <h3> 🔴/🟠/🟡/⚪
+    devient un bloc <section class="sev ...">. « Sources consultées » sort des cartes."""
     parts = re.split(r"(?=<h[23][ >])", h)
-    out, open_sec = [], False
-    for p in parts:
-        if re.match(r"<h[23][ >]", p) and open_sec:
+    out, card, sev = [], False, False
+
+    def close(*what):
+        nonlocal card, sev
+        if sev and "sev" in what:
             out.append("</section>")
-            open_sec = False
-        m3 = re.match(r"<h3[^>]*>\s*(🔴|🟠|🟡|⚪)", p)
-        if m3:
-            out.append(f'<section class="sev {SEV_CLASSES[m3.group(1)]}">')
-            open_sec = True
-        elif re.match(r"<h2[^>]*>\s*🎯", p):
-            out.append('<section class="retenir">')
-            open_sec = True
+            sev = False
+        if card and "card" in what:
+            out.append("</section>")
+            card = False
+
+    for p in parts:
+        if re.match(r"<h2[ >]", p):
+            close("sev", "card")
+            cls = "card retenir" if re.match(r"<h2[^>]*>\s*🎯", p) else "card"
+            out.append(f'<section class="{cls}">')
+            card = True
+        elif re.match(r"<h3[ >]", p):
+            close("sev")
+            m3 = re.match(r"<h3[^>]*>\s*(🔴|🟠|🟡|⚪)", p)
+            if m3:
+                out.append(f'<section class="sev {SEV_CLASSES[m3.group(1)]}">')
+                sev = True
+            elif re.match(r"<h3[^>]*>\s*Sources consult", p):
+                close("card")
+                out.append('<footer class="sources">')
+                p += "</footer>"
         out.append(p)
-    if open_sec:
-        out.append("</section>")
+    close("sev", "card")
     return "".join(out)
 
 
@@ -164,7 +192,7 @@ def build_toc(h):
 
 
 def md_to_html(text):
-    md = markdown.Markdown(extensions=["tables", "sane_lists", "toc"],
+    md = markdown.Markdown(extensions=["tables", "sane_lists", "toc", "nl2br"],
                            extension_configs={"toc": {"toc_depth": "2"}})
     h = md.convert(sanitize_md(text))
     h = wrap_tables(h)

@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veille tech — 2026-12-09</title>
+<style>
+:root {
+  --bg:#f6f7f9; --card:#fff; --fg:#1f2430; --muted:#667085; --line:#e4e7ec;
+  --accent:#2563eb; --th:#f2f4f7;
+  --crit:#d92d20; --crit-bg:#fef3f2;
+  --high:#dc6803; --high-bg:#fffaeb;
+  --med:#a16207;  --med-bg:#fefce8;
+  --info:#667085; --info-bg:#f2f4f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f1117; --card:#171a22; --fg:#e6e8ee; --muted:#98a2b3; --line:#2a2f3a;
+    --accent:#6ea8ff; --th:#1e222c;
+    --crit:#ff6b60; --crit-bg:#2a1513;
+    --high:#ffa94d; --high-bg:#2a1f10;
+    --med:#e3c04d;  --med-bg:#26220f;
+    --info:#98a2b3; --info-bg:#1e222c;
+  }
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg);
+  color:var(--fg); line-height:1.55; }
+.container { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 4rem; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.back { display:inline-block; margin-bottom:1rem; font-size:.9rem; }
+
+h1 { font-size:1.7rem; margin:.25rem 0 .5rem; }
+h2 { font-size:1.3rem; margin:2.2rem 0 .8rem; padding-bottom:.35rem; border-bottom:2px solid var(--line);
+  scroll-margin-top:4rem; }
+h3 { font-size:1.02rem; margin:1.4rem 0 .5rem; }
+p { margin:.5rem 0; }
+hr { border:none; border-top:1px solid var(--line); margin:2rem 0; }
+strong { font-weight:600; }
+em { color:var(--muted); font-style:normal; }
+
+blockquote { margin:.5rem 0 1rem; padding:.5rem .9rem; background:var(--card);
+  border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; color:var(--muted); }
+
+ul { margin:.4rem 0 .4rem 1.3rem; }
+li { margin:.4rem 0; }
+
+/* navigation par thème */
+nav.toc { position:sticky; top:0; z-index:5; display:flex; gap:.4rem; flex-wrap:wrap;
+  padding:.6rem 0; margin-bottom:.5rem; background:var(--bg); border-bottom:1px solid var(--line); }
+nav.toc a { padding:.25rem .7rem; font-size:.85rem; background:var(--card);
+  border:1px solid var(--line); border-radius:999px; color:var(--fg); }
+nav.toc a:hover { border-color:var(--accent); text-decoration:none; }
+
+/* cartes par thème */
+section.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:.3rem 1.2rem 1rem; margin-top:1.4rem; }
+section.card > h2 { border:none; margin:.8rem 0 .4rem; padding:0; }
+section.card h3 { margin:1.2rem 0 .3rem; padding-bottom:.25rem; border-bottom:1px solid var(--line); color:var(--muted);
+  font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+section.card > ul { list-style:none; margin:.4rem 0; }
+section.card > ul > li, section.card h3 + ul > li { padding:.55rem 0; border-bottom:1px solid var(--line); margin:0; }
+section.card ul > li:last-child { border-bottom:none; }
+section.card .table-wrap { background:transparent; }
+section.retenir { border-left:4px solid var(--crit); }
+section.retenir > ul > li { border-bottom:none; padding:.3rem 0; }
+footer.sources { margin-top:1.5rem; color:var(--muted); font-size:.85rem; }
+footer.sources h3 { font-size:.85rem; margin:0 0 .3rem; }
+
+/* tableaux */
+.table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card);
+  margin:.5rem 0 1rem; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; }
+th { background:var(--th); text-align:left; font-weight:600; font-size:.78rem; text-transform:uppercase;
+  letter-spacing:.03em; color:var(--muted); white-space:nowrap; }
+th, td { padding:.55rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+tbody tr:hover { background:var(--th); }
+
+/* niveaux de criticité */
+section.sev { margin:1rem 0 1.4rem; }
+section.card section.sev > h3 { text-transform:none; letter-spacing:0; border:none; }
+section.sev > h3 { display:inline-block; padding:.25rem .8rem; border-radius:999px; font-size:.95rem; margin:0 0 .3rem; }
+section.sev-crit > h3 { background:var(--crit-bg); color:var(--crit); }
+section.sev-high > h3 { background:var(--high-bg); color:var(--high); }
+section.sev-med  > h3 { background:var(--med-bg);  color:var(--med); }
+section.sev-info > h3 { background:var(--info-bg); color:var(--info); }
+section.sev-crit .table-wrap { border-left:4px solid var(--crit); }
+section.sev-high .table-wrap { border-left:4px solid var(--high); }
+section.sev-med  .table-wrap { border-left:4px solid var(--med); }
+section.sev-info .table-wrap { border-left:4px solid var(--info); }
+
+/* score CVSS */
+.cvss { display:inline-block; min-width:2.6rem; text-align:center; padding:.1rem .45rem; border-radius:6px;
+  font-weight:700; font-variant-numeric:tabular-nums; }
+.cvss-c { background:var(--crit); color:#fff; }
+.cvss-h { background:var(--high); color:#fff; }
+.cvss-m { background:var(--med-bg); color:var(--med); border:1px solid var(--med); }
+.cvss-l { background:var(--info-bg); color:var(--info); }
+.cvss-na { color:var(--muted); }
+
+/* page d'index */
+header { border-bottom:2px solid var(--line); padding-bottom:1rem; margin-bottom:1.5rem; }
+header h1 { color:var(--accent); }
+header p { color:var(--muted); font-size:.9rem; }
+.report-list { list-style:none; margin:0; }
+.report-list a { display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; background:var(--card);
+  border:1px solid var(--line); border-radius:8px; color:var(--fg); }
+.report-list a:hover { border-color:var(--accent); text-decoration:none; }
+.report-list .date { font-weight:600; color:var(--accent); min-width:7rem; }
+.report-list .count { margin-left:auto; font-size:.8rem; color:var(--muted); }
+
+@media (max-width:640px) { h1 { font-size:1.4rem; } th, td { padding:.45rem .5rem; } }
+</style>
+</head>
+<body><div class="container">
+<a class="back" href="index.html">← Retour</a>
+<nav class="toc"><a href="#a-retenir">🎯 À retenir</a><a href="#securite">🛡️ Sécurité</a><a href="#forge-logicielle">🧰 Forge logicielle</a><a href="#sante-numerique">🏥 Santé numérique</a><a href="#intelligence-artificielle">🤖 Intelligence Artificielle</a><a href="#it-decideurs">🏢 IT &amp; Décideurs</a><a href="#dev-open-source">💻 Dev &amp; Open Source</a></nav><h1 id="veille-tech-mercredi-9-decembre-2026">Veille Tech — mercredi 9 décembre 2026</h1>
+<blockquote>
+<p>101 articles · 8 sources · du 05/12 au 09/12 (4 derniers jours)<br />
+ℹ️ Run hors cadence (mercredi), lancé à la main pour vérifier la chaîne de bout en bout.<br />
+ℹ️ <code>skills/veille/stack.txt</code> est absent du dépôt : le repérage 🎯 s'appuie sur Jenkins, GitLab, SonarQube, Harbor. <strong>Aucune vulnérabilité ne touche ces produits</strong> sur la période (mais voir l'attaque de la CI HashiCorp, qui concerne Terraform et Vault).<br />
+ℹ️ Aucun flux en erreur. Les avis CERT-FR ne publient pas de score CVSS : <code>n/c</code> quand il n'est pas dans la source. 6 sources sur 14 n'ont renvoyé aucun article sur la période (voir pied de page).</p>
+</blockquote>
+<section class="card retenir"><h2 id="a-retenir">🎯 À retenir</h2>
+<ul>
+<li>🔴 <strong>Microsoft Exchange Server SE</strong> (CVE-2026-145693, CVSS 9.3) : XSS zero-day dans OWA, exploitée et ajoutée au CISA KEV. Il faut vérifier que la mitigation d'urgence EEMS est bien active, car beaucoup d'administrateurs l'avaient retirée en juillet.</li>
+<li>🔴 <strong>ASP.NET classique « NemesIIS »</strong> (CVE-2026-142748, 9.8) et <strong>HTTP.sys « IIS2Bleed »</strong> (CVE-2026-145705) : RCE sans authentification sur IIS, avec exploit public. Correctifs dans le Patch Tuesday du 08/12, qui compte un record de 1 329 failles.</li>
+<li>🔴 Plusieurs failles notées 10.0 sans authentification : <strong>Ivanti ITSM</strong>, <strong>SAP Commerce Cloud / BTP Kyma</strong>, <strong>TeamViewer</strong> ; <strong>WatchGuard</strong> WSM et Fireware jusqu'à 9.9. Correctifs disponibles.</li>
+<li>⚪ <strong>Attaque de la CI HashiCorp</strong> : des secrets ont été exfiltrés de 4 dépôts. HashiCorp recommande de suspendre les mises à jour automatiques de Terraform et Vault.</li>
+<li>🤖 Les attaques assistées par IA se multiplient : un serveur Apereo CAS piraté avec 9 000 secrets MFA volés, des clés Cobalt Strike révoquées, 531 sites qui piègent les agents de code. De son côté, Anthropic interdit l'usage de Claude pour attaquer la cryptographie.</li>
+</ul>
+</section><section class="card"><h2 id="securite">🛡️ Sécurité</h2>
+<p>🔴 15 · 🟠 7 · 🟡 4 · ⚪ 15</p>
+<section class="sev sev-crit"><h3 id="critique">🔴 Critique</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outil impacté</th>
+<th>CVE</th>
+<th>CVSS</th>
+<th>Impact</th>
+<th>Exploitée</th>
+<th>Correctif</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft Exchange Server Subscription Edition</strong> (OWA, toutes mises à jour ; 2016/2019 hors support)</td>
+<td>CVE-2026-145693</td>
+<td><span class="cvss cvss-c">9.3</span></td>
+<td>XSS sans authentification via un courriel piégé : lecture et envoi de mails au nom de la victime</td>
+<td>🔥 zero-day, CISA KEV</td>
+<td>✅ Patch Tuesday du 08/12 ; mitigation EEMS avant cette date</td>
+<td><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html">THN 0-day</a> · <a href="https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html">THN KEV</a> · <a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html">THN Patch Tuesday</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-exchange-une-faille-zero-day-critique-activement-exploitee">LMI</a> · <a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/">CERT-FR alerte</a> · <a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1684/">CERT-FR avis</a></td>
+</tr>
+<tr>
+<td><strong>Microsoft Azure API Management</strong> (tier Classic)</td>
+<td>CVE-2026-139934</td>
+<td><span class="cvss cvss-c">9.8</span></td>
+<td>Opérations d'administration sans authentification, dont la gestion des secrets</td>
+<td>🔥 CISA KEV</td>
+<td>✅ côté Microsoft</td>
+<td><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">THN</a> · <a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html">THN Patch Tuesday</a></td>
+</tr>
+<tr>
+<td><strong>OpenEMR</strong></td>
+<td>CVE-2026-24849, CVE-2026-124469, CVE-2026-124490, CVE-2026-124450 (+ 4 autres)</td>
+<td>9.9 (max)</td>
+<td>Lecture et écriture de fichiers, injection SQL et de commandes, contournement d'auth</td>
+<td>🔥 active (plus de 1 000 attaques)</td>
+<td>✅</td>
+<td><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Veeam Service Provider Console</strong> &lt; 9.3.0.35057</td>
+<td>CVE-2026-58073, CVE-2026-58072</td>
+<td>9.5 / 9.0</td>
+<td>Usurpation d'agent sans auth, écriture de fichiers menant à une RCE</td>
+<td>🔥 active (KEV européen)</td>
+<td>✅ 9.3.0.35057</td>
+<td><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Ping Identity PingIDM</strong></td>
+<td>CVE-2026-80325, CVE-2026-80326</td>
+<td><span class="cvss cvss-c">9.3</span></td>
+<td>Exécution de scripts sur le serveur IDM, élévation de privilèges</td>
+<td>🔥 CISA KEV</td>
+<td>?</td>
+<td><a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Apereo CAS</strong> (SSO) : 7.3.x &lt; 7.3.9, 8.x &lt; 8.0.5</td>
+<td>pas de CVE (injection SpEL)</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE sans auth via l'en-tête de thème, vol de 9 000 secrets MFA</td>
+<td>🔥 attaques assistées par LLM (CrowdStrike)</td>
+<td>✅ (correctif SpEL de septembre et nouvel avis du 08/12)</td>
+<td><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html">THN</a> · <a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1685/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Apache Axis</strong> et <strong>Apache Roller</strong></td>
+<td>CVE-2026-90436, CVE-2026-129448</td>
+<td><span class="cvss cvss-c">9.8</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>🔥 active (au cours du dernier mois)</td>
+<td>?</td>
+<td><a href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Ivanti ITSM</strong> on-prem 2025.3 → 2026.2 ; <strong>Ivanti Virtual Traffic Manager</strong> ≤ 22.9R6</td>
+<td>CVE-2026-126124 ; CVE-2026-141275 (+ 3 injections SQL notées 8.8)</td>
+<td>10.0 / 9.8</td>
+<td>RCE sans auth (désérialisation) ; contournement de l'auth admin</td>
+<td>—</td>
+<td>✅ Nov 2026 Security Patch ; vTM 22.9R7</td>
+<td><a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>SAP Commerce Cloud</strong> (yForms) 2211-JDK21 ; <strong>SAP BTP Kyma API Gateway</strong> ≤ 3.12.1 (+ 30 autres notes)</td>
+<td>CVE-2026-120171, CVE-2026-120164</td>
+<td><span class="cvss cvss-c">10.0</span></td>
+<td>Lecture et modification de données sans authentification ; RCE et SSRF sur d'autres produits</td>
+<td>—</td>
+<td>✅ 2211-jdk21.21 (rebuild nécessaire) ; Kyma 3.12.2</td>
+<td><a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html">THN</a> · <a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1691/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>TeamViewer</strong> Remote, Tensor, ONE</td>
+<td>CVE-2026-125690</td>
+<td><span class="cvss cvss-c">10.0</span></td>
+<td>RCE à distance (chaîne de failles)</td>
+<td>—</td>
+<td>✅ (et protection côté serveur)</td>
+<td><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>WatchGuard System Manager</strong> 12.0 → &lt; 2026.5 ; <strong>Fireware OS</strong> (VPN IKEv2)</td>
+<td>CVE-2026-142511, CVE-2026-129093, CVE-2026-93887, CVE-2026-133164 (46 CVE au total)</td>
+<td>9.9 (max)</td>
+<td>Lecture et modification de la configuration sans auth, vol de clés ; RCE avant authentification sur les Firebox</td>
+<td>—</td>
+<td>✅ WSM 2026.5 + mise à jour Fireware</td>
+<td><a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>ASP.NET classique</strong> (.NET Framework 3.5, 4.6.2 → 4.8.1) sur IIS, effet aussi sur Exchange/SharePoint</td>
+<td>CVE-2026-142748 (« NemesIIS »)</td>
+<td><span class="cvss cvss-c">9.8</span></td>
+<td>RCE sans auth en une seule requête HTTP</td>
+<td>🧪 exploit public</td>
+<td>✅ Patch Tuesday du 08/12</td>
+<td><a href="https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Apache HTTP Server</strong> (mod_http2)</td>
+<td>CVE-2026-119618</td>
+<td><span class="cvss cvss-c">9.8</span></td>
+<td>RCE sans authentification si HTTP/2 est activé</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Apache Submarine</strong> (toutes versions, projet retiré)</td>
+<td>CVE-2026-129817</td>
+<td><span class="cvss cvss-c">9.8</span></td>
+<td>Contournement d'authentification de l'API</td>
+<td>—</td>
+<td>❌ aucun correctif prévu (migrer vers Kubeflow, MLflow…)</td>
+<td><a href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Windows HTTP.sys</strong> (IIS, HTTP/2-3)</td>
+<td>CVE-2026-145705 (« IIS2Bleed »)</td>
+<td>7.5 (chaîne RCE notée 9.8 par les chercheurs)</td>
+<td>Fuite mémoire (machineKey) menant à une RCE sans auth, DoS</td>
+<td>🧪 démonstration publiée</td>
+<td>✅ Patch Tuesday du 08/12</td>
+<td><a href="https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html">THN</a></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sev sev-high"><h3 id="elevee">🟠 Élevée</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outil impacté</th>
+<th>CVE</th>
+<th>CVSS</th>
+<th>Impact</th>
+<th>Exploitée</th>
+<th>Correctif</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft Entra Connect Sync</strong></td>
+<td>CVE-2026-20961</td>
+<td><span class="cvss cvss-h">7.2</span></td>
+<td>Élévation de privilèges</td>
+<td>— (divulguée publiquement)</td>
+<td>✅</td>
+<td><a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Google Android</strong> 14 → 17-qpr2 (sans le correctif du 07/12)</td>
+<td>40+ CVE (dont CVE-2026-104156)</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE à distance, élévation de privilèges, fuite de données</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1687/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>HPE Aruba Networking Central On-Premises</strong> &lt; 2.5.8.13</td>
+<td>CVE-2026-137285 → 137304, CVE-2026-95799</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE, élévation de privilèges, SSRF, DoS</td>
+<td>—</td>
+<td>✅ 2.5.8.13</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1681/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>MongoDB</strong> Compass, Connectors, pilotes Java &lt; 5.16.0 et PHP</td>
+<td><span class="cvss-na">n/c</span></td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE à distance, atteinte à la confidentialité et à l'intégrité</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1682/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Siemens</strong> (SCALANCE LPE9403/9423, SIMATIC Drive Controller, SICAM…)</td>
+<td>CVE-2026-101197, CVE-2026-133110 (+ 13 autres)</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE à distance, élévation de privilèges, DoS</td>
+<td>—</td>
+<td>✅ partiel (SCALANCE : pas de correctif)</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1688/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Schneider Electric</strong> (Modicon M241/M251/M262/M660, EcoStruxure, Harmony…)</td>
+<td>CVE-2026-127148, CVE-2026-111497</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>RCE à distance</td>
+<td>—</td>
+<td>?</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1689/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Microsoft Windows</strong> 10 / 11</td>
+<td>CVE-2026-122184</td>
+<td><span class="cvss-na">n/c</span></td>
+<td>Élévation de privilèges</td>
+<td>—</td>
+<td>✅</td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1690/">CERT-FR</a></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sev sev-med"><h3 id="moderee">🟡 Modérée</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Impact</th>
+<th>CVSS</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows Narrator</strong> (CVE-2026-135312)</td>
+<td>Contournement de l'écran de verrouillage, accès physique requis</td>
+<td><span class="cvss cvss-m">6.8</span></td>
+<td><a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Noyau Linux</strong> 4.11+ (CVE-2026-143532), PoC public, corrigé en 6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8</td>
+<td>Détournement local d'un port TCP en écoute ; 2 300 avis CVE du noyau en deux semaines</td>
+<td><span class="cvss-na">n/c</span></td>
+<td><a href="https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html">THN</a></td>
+</tr>
+<tr>
+<td><strong>Elastic Cloud on Kubernetes</strong> &lt; 3.6.0</td>
+<td>Fuite de données, contournement de la politique de sécurité</td>
+<td><span class="cvss-na">n/c</span></td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1686/">CERT-FR</a></td>
+</tr>
+<tr>
+<td><strong>Tenable OT</strong> &lt; 4.8.68</td>
+<td>Non spécifié par l'éditeur</td>
+<td><span class="cvss-na">n/c</span></td>
+<td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1683/">CERT-FR</a></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sev sev-info"><h3 id="incidents-menaces-veille">⚪ Incidents, menaces &amp; veille</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Sujet</th>
+<th>Résumé</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08/12</td>
+<td>Attaque de la CI HashiCorp</td>
+<td>Des bots d'automatisation légitimes ont poussé du code voleur de secrets dans 12 dépôts. Aucune release n'a été compromise à ce stade, mais les mises à jour automatiques sont à suspendre.</td>
+<td><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html">THN</a></td>
+</tr>
+<tr>
+<td>08/12</td>
+<td>Incident chez Latitude.sh</td>
+<td>L'hébergeur cloud a coupé l'accès aux VM et demande à ses clients de renouveler leurs identifiants.</td>
+<td><a href="https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html">THN</a></td>
+</tr>
+<tr>
+<td>08/12</td>
+<td>Fortra et Cobalt Strike</td>
+<td>Toutes les clés de licence ont été révoquées après une cyberattaque menée par IA.</td>
+<td><a href="https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html">THN</a></td>
+</tr>
+<tr>
+<td>08/12</td>
+<td>Injection de prompt contre les agents de code</td>
+<td>531 domaines piègent les agents IA pour exfiltrer des dépôts Git entiers.</td>
+<td><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">THN</a></td>
+</tr>
+<tr>
+<td>05–09/12</td>
+<td>Cryptographie et IA</td>
+<td>Des failles ECC trouvées par OpenAI et Anthropic. Chrome et Mozilla abandonnent P-256, Binance finance la migration post-quantique, Anthropic encadre les usages de Claude.</td>
+<td><a href="https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html">THN Anthropic</a> · <a href="https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html">THN</a> · <a href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html">THN Chrome</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/anthropic-et-openai-le-new-york-times-revele-des-faiblesses-mathematiques-dans-la-cryptographie-ecc">LMI NYT</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/google-et-mozilla-accelerent-l-abandon-de-p-256-apres-l-alerte-de-la-nsa">LMI P-256</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/anthropic-et-openai-accelerent-leur-migration-post-quantique-apres-des-decouvertes-cryptographiques">LMI PQC</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/binance-engage-10-m-pour-preparer-les-cryptomonnaies-au-risque-quantique">LMI Binance</a> · <a href="https://www.abyssproject.net/2026/12/alerte-de-la-nsa-sur-le-chiffrement-ce-qui-est-grave-ou-non-et-comment-passer-ses-infrastructures-au-post-quantique/">Abyssproject</a></td>
+</tr>
+<tr>
+<td>05–08/12</td>
+<td>Attaques autonomes par IA</td>
+<td>Alerte du FBI, framework Artex utilisé contre la CIA et le FBI, 5 attaques IA à tester, faille de détection dans les SOC.</td>
+<td><a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html">THN FBI</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/artex-aurait-ete-utilise-pour-pirater-des-systemes-de-la-cia-et-du-fbi">LMI Artex</a> · <a href="https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html">THN 5 attaques</a> · <a href="https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html">THN SOC</a> · <a href="https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html">THN dossier</a></td>
+</tr>
+<tr>
+<td>07/12</td>
+<td>Cyberattaques en Asie</td>
+<td>LG Energy Solution arrête ses 15 usines ; Standard Chartered suspend sa banque en ligne.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/les-cyberattaques-paralysent-les-usines-et-perturbent-les-operations-financieres-en-asie">LMI</a> · <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/standard-chartered-suspend-ses-services-bancaires-en-ligne-pour-renforcer-sa-cybersecurite">LMI Standard Chartered</a></td>
+</tr>
+<tr>
+<td>07/12</td>
+<td>Phishing Microsoft 365</td>
+<td>305 organisations compromises, 468 appareils frauduleux enregistrés dans Entra ID.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/microsoft-365-une-campagne-de-phishing-compromet-305-organisations">LMI</a></td>
+</tr>
+<tr>
+<td>07/12</td>
+<td>Patchwork (APT, Inde)</td>
+<td>Campagnes d'espionnage avec la backdoor BADNEWS contre 123 organisations.</td>
+<td><a href="https://thehackernews.com/2026/12/patchwork-hackers-target-123.html">THN</a></td>
+</tr>
+<tr>
+<td>07/12</td>
+<td>Pegasus en Pologne</td>
+<td>NSO Group aurait eu un accès complet aux données collectées, selon le Premier ministre.</td>
+<td><a href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html">THN</a></td>
+</tr>
+<tr>
+<td>05/12</td>
+<td>Spyware UltraMob</td>
+<td>Une app espionne de l'éditeur italien Robco est restée six mois sur l'App Store.</td>
+<td><a href="https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html">THN</a></td>
+</tr>
+<tr>
+<td>08/12</td>
+<td>Okta : identités non humaines</td>
+<td>La prolifération des agents IA figure parmi les principaux défis d'identité pour 2027.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-okta-alerte-sur-la-proliferation-des-agents-ia-en-entreprise">LMI</a></td>
+</tr>
+<tr>
+<td>08/12</td>
+<td>Plan cyber de l'État</td>
+<td>130 M€ sur 200 M€ iront à l'IA appliquée à la défense numérique.</td>
+<td><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cybersecurite-130-m-fleches-vers-l-ia-defensive-dans-le-plan-de-200-millions-de-l-etat">LMI</a></td>
+</tr>
+<tr>
+<td>08/12</td>
+<td>Protections Android et WhatsApp</td>
+<td>Android 18 bêta contre les relais NFC, codec PNG en Rust ; WhatsApp détecte les arnaques sur l'appareil.</td>
+<td><a href="https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html">THN Android</a> · <a href="https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html">THN WhatsApp</a></td>
+</tr>
+<tr>
+<td>07/12</td>
+<td>Récap hebdo THN</td>
+<td>Zero-day Exchange, kits d'exploitation iPhone, attaques IA, faux serveurs MCP.</td>
+<td><a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html">THN</a></td>
+</tr>
+</tbody>
+</table></div>
+</section></section><section class="card"><h2 id="forge-logicielle">🧰 Forge logicielle</h2>
+<ul>
+<li><strong><a href="https://jenkins.io/changelog/#v2.594">Jenkins 2.594</a></strong> — <em>Jenkins Blog</em> · 08/12<br />
+  Nouvelle version hebdomadaire : la palette de commandes permet de naviguer dans les dossiers, les jobs, les nœuds et les logs.</li>
+<li><strong><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html">HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack</a></strong> — <em>The Hacker News</em> · 08/12<br />
+  Attaque de la chaîne CI de HashiCorp : il faut geler les mises à jour automatiques de Terraform et Vault dans les pipelines (détail en ⚪).</li>
+<li><strong><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html">531 Websites Try to Trick AI Coding Agents Into Handing Over Entire Git Repositories</a></strong> — <em>The Hacker News</em> · 08/12<br />
+  Une injection de prompt indirecte fait exfiltrer des dépôts Git par les agents de code qui consultent ces sites.</li>
+</ul>
+</section><section class="card"><h2 id="sante-numerique">🏥 Santé numérique</h2>
+<p>Aucun article de l'Agence du Numérique en Santé sur la période.</p>
+<ul>
+<li><strong><a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html">Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks</a></strong> — <em>The Hacker News</em> · 05/12<br />
+  Huit failles du dossier patient OpenEMR sont exploitées pour voler des identifiants et installer des web shells (détail en 🔴).</li>
+</ul>
+</section><section class="card"><h2 id="intelligence-artificielle">🤖 Intelligence Artificielle</h2>
+<h3 id="ia-agents-en-entreprise">IA &amp; agents en entreprise</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/microsoft-ouvre-copilot-code-aux-testeurs-windows-aux-etats-unis-et-au-canada">Microsoft ouvre Copilot Code aux testeurs Windows aux États-Unis et au Canada</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  Copilot gagne un environnement qui génère des applications et des scripts à partir d'instructions en langage naturel.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/applications-developpement/meta-lance-muse-en-france-et-accelere-dans-l-ia-agentique">Meta lance Muse en France et accélère dans l'IA agentique</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  L'agent IA personnel de Meta arrive dans l'Union européenne, trois mois après son lancement en Amérique du Nord.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/applications-developpement/apple-reflechit-a-un-app-store-pour-les-agents-ia-afin-de-preserver-son-modele-economique">Apple réfléchit à un App Store pour les agents IA afin de préserver son modèle économique</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  Selon Bloomberg, Apple envisage une boutique dédiée aux assistants IA tiers.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/amazon-devoile-far-1-un-modele-multimodal-dedie-a-la-robotique">Amazon dévoile FAR-1, un modèle multimodal dédié à la robotique</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  Selon Amazon, le modèle dépasse plusieurs modèles généralistes et spécialisés sur certaines tâches visuelles.</li>
+<li><strong><a href="https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/">The creator of Pokémon Go has built an AI model that mirrors the real world</a></strong> — <em>MIT Technology Review IA</em> · 08/12<br />
+  Le modèle Vega de Niantic Spatial transforme photos et données de capteurs en carte 3D précise du monde réel.</li>
+</ul>
+<h3 id="reglementation-souverainete">Réglementation &amp; souveraineté</h3>
+<ul>
+<li><strong><a href="https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/">OpenAI's chief scientist: "We must establish a stopping point"</a></strong> — <em>MIT Technology Review IA</em> · 07/12<br />
+  Jakub Pachocki, de plus en plus inquiet, plaide pour définir un point d'arrêt dans la course à l'IA.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/sam-altman-appelle-les-laboratoires-d-ia-a-encadrer-la-course-a-la-superintelligence">Sam Altman appelle les laboratoires d'IA à encadrer la course à la superintelligence</a></strong> — <em>Le Monde Informatique</em> · 07/12<br />
+  Le patron d'OpenAI propose des limites communes entre les principaux laboratoires d'IA.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/deepseek-pourrait-restreindre-l-ouverture-de-ses-modeles-d-ia-les-plus-puissants">DeepSeek pourrait restreindre l'ouverture de ses modèles d'IA les plus puissants</a></strong> — <em>Le Monde Informatique</em> · 07/12<br />
+  Sa nouvelle politique de risques pourrait limiter la diffusion des poids de ses futurs modèles.</li>
+<li><strong><a href="https://www.technologyreview.com/2026/12/07/1151431/ais-cryptography-scare-exposed-a-communication-problem-that-isnt-going-away/">AI's cryptography scare exposed a communication problem that isn't going away</a></strong> — <em>MIT Technology Review IA</em> · 07/12<br />
+  L'alerte sur la cryptographie révèle la difficulté des laboratoires d'IA à communiquer leurs découvertes sensibles.</li>
+</ul>
+</section><section class="card"><h2 id="it-decideurs">🏢 IT &amp; Décideurs</h2>
+<h3 id="ia-agents-en-entreprise_1">IA &amp; agents en entreprise</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/ia-au-travail-la-bce-souligne-les-limites-des-gains-de-productivite">IA au travail : la BCE souligne les limites des gains de productivité</a></strong> — <em>Le Monde Informatique</em> · 09/12<br />
+  Selon une étude de la BCE, l'IA aide une majorité d'actifs, mais ses gains de productivité restent limités.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/poste-travail/emploi-l-ia-va-transformer-le-marche-du-travail-89-millions-de-postes-supplementaires-attendus-d-ici-2032">Emploi : l'IA va transformer le marché du travail, 89 millions de postes supplémentaires attendus d'ici 2032</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  Le WEF prévoit 217 millions de postes créés et un solde net positif de 89 millions d'ici 2032.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/avec-chopper-mollie-affine-la-detection-des-fraudes-aux-paiements">Avec Chopper, Mollie affine la détection des fraudes aux paiements</a></strong> — <em>Le Monde Informatique</em> · 09/12<br />
+  Mollie et Nvidia ont développé un modèle d'IA qui analyse les transactions pour détecter la fraude.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/la-maison-de-l-ia-de-la-defense-devoile-ses-six-premieres-startups-laureates">La Maison de l'IA de La Défense dévoile ses six premières startups lauréates</a></strong> — <em>Le Monde Informatique</em> · 09/12<br />
+  Six jeunes pousses ont été retenues parmi près de 200 candidatures au Startup Challenge lancé à VivaTech.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/alphabrand-veut-accelerer-l-ia-dans-le-marketing">Alphabrand veut accélérer l'IA dans le marketing</a></strong> — <em>Le Monde Informatique</em> · 07/12<br />
+  La startup prépare les données marketing des entreprises pour leur exploitation par l'IA.</li>
+</ul>
+<h3 id="cloud-infra">Cloud &amp; infra</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/arlequin-ai-mise-sur-les-gpu-b300-de-scaleway-pour-entrainer-ses-modeles-d-ia">Arlequin AI mise sur les GPU B300 de Scaleway pour entraîner ses modèles d'IA</a></strong> — <em>Le Monde Informatique</em> · 07/12<br />
+  Après une levée de 28 M€, Arlequin AI s'appuie sur Scaleway pour augmenter sa capacité de calcul.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/infrastructure-cloud/scality-renforce-son-partenariat-avec-core42-dans-le-cloud-souverain-aux-emirats">Scality renforce son partenariat avec Core42 dans le cloud souverain aux Émirats</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  L'éditeur français étend sa collaboration autour du stockage objet avec la filiale de G42.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/infrastructure-cloud/data-centers-orbitaux-alatyr-teste-son-robot-assembleur-byld">Data centers orbitaux : Alatyr teste son robot assembleur BYLD</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  La start-up française a mené les premiers essais au sol de son robot destiné aux data centers en orbite.</li>
+</ul>
+<h3 id="marches-ma">Marchés &amp; M&amp;A</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/it-direction/l-observatoire-numeum-xerfi-productivite-marges-et-emploi-a-l-heure-de-l-ia">L'Observatoire Numeum-Xerfi : productivité, marges et emploi à l'heure de l'IA</a></strong> — <em>Le Monde Informatique</em> · 09/12<br />
+  Le marché numérique français progresserait de 3,5 % en 2026, à 73,7 Md€, mais les marges restent sous pression (<a href="https://www.lemondeinformatique.fr/it-direction/numeum-le-numerique-francais-repart-mais-les-marges-restent-sous-pression">voir aussi</a>).</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/nvidia-un-actionnaire-poursuit-le-conseil-pour-avoir-reintegre-jensen-huang">Nvidia : un actionnaire poursuit le conseil pour avoir réintégré Jensen Huang</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  Une action en justice vise Jensen Huang et le conseil d'administration du fabricant de puces.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/it-direction/tesla-et-spacex-abandonnent-leur-projet-de-fusion-faute-d-accord-financier">Tesla et SpaceX abandonnent leur projet de fusion faute d'accord financier</a></strong> — <em>Le Monde Informatique</em> · 07/12<br />
+  Les deux sociétés d'Elon Musk ne se sont pas entendues sur les conditions financières.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/it-direction/accenture-licencie-son-patron-des-ameriques-pour-une-relation-non-declaree">Accenture licencie son patron des Amériques pour une relation non déclarée</a></strong> — <em>Le Monde Informatique</em> · 07/12<br />
+  John Walsh a été licencié après une enquête indépendante.</li>
+</ul>
+<h3 id="reglementation-souverainete_1">Réglementation &amp; souveraineté</h3>
+<ul>
+<li><strong><a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/bruxelles-donne-six-mois-a-aws-et-azure-pour-se-conformer-au-dma">Bruxelles donne six mois à AWS et Azure pour se conformer au DMA</a></strong> — <em>Le Monde Informatique</em> · 09/12<br />
+  La Commission veut faciliter la migration entre clouds en imposant le Digital Markets Act à Amazon et Microsoft.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/poste-travail/nextcloud-integre-tchap-et-visio-a-sa-plateforme-collaborative">Nextcloud intègre Tchap et Visio à sa plateforme collaborative</a></strong> — <em>Le Monde Informatique</em> · 09/12<br />
+  Les outils de messagerie et de visioconférence de l'État arrivent dans Nextcloud Hub.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/infrastructure-cloud/l-ue-prepare-de-nouvelles-restrictions-contre-ses-dependances-technologiques">L'UE prépare de nouvelles restrictions contre ses dépendances technologiques</a></strong> — <em>Le Monde Informatique</em> · 07/12<br />
+  Avec DiversifyEU, la Commission veut sécuriser ses approvisionnements stratégiques comme les semi-conducteurs.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/it-direction/adopt-ai-selon-ibm-la-souverainete-passe-par-la-maitrise-des-risques-des-operations-et-des-dependances">Adopt AI : selon IBM, la souveraineté passe par la maîtrise des risques, des opérations et des dépendances</a></strong> — <em>Le Monde Informatique</em> · 08/12<br />
+  Le CTO d'IBM France pour les services financiers détaille l'approche du groupe en matière de souveraineté.</li>
+<li><strong><a href="https://www.lemondeinformatique.fr/donnees-ia/souverainete-numerique-comment-accelerer-l-ia-sans-perdre-le-controle">Souveraineté numérique : comment accélérer l'IA sans perdre le contrôle ?</a></strong> — <em>Le Monde Informatique</em> · 07/12<br />
+  Capgemini Invent, Bleu et Microsoft France ont débattu de l'équilibre entre adoption de l'IA et contrôle.</li>
+</ul>
+</section><section class="card"><h2 id="dev-open-source">💻 Dev &amp; Open Source</h2>
+<ul>
+<li><a href="https://jurojin.net/wireshark-5/">Wireshark 5.0 : la capture associe enfin chaque paquet au programme qui l'a envoyé</a></li>
+<li><a href="https://framablog.org/2026/12/09/diffusez-et-editez-vos-videos-avec-lapplication-mobile-peertube-v3/">Diffusez et éditez vos vidéos avec l'application mobile PeerTube v3 !</a></li>
+<li><a href="https://framablog.org/2026/12/09/peertube-org-decouvrez-lecosysteme-peertube-et-rejoignez-les-pairs-dans-le-forum/">PeerTube.org : découvrez l'écosystème PeerTube et rejoignez les pairs dans le forum !</a></li>
+<li><a href="https://www.april.org/April30Ans">L'April fête ses 30 ans et a lancé sa campagne de soutien financier « La prairie des lamas »</a></li>
+<li><a href="https://blog.hoppr.tech/blogs/2026-12-08-retour-devfest-lyon-2026-12">Retour DevFest Lyon 2026 1/2</a></li>
+<li><a href="https://www.microlinux.fr/blog/rustdesk/">La télémaintenance avec RustDesk</a></li>
+<li><a href="https://it-log.fr.eu.org/fr/sys/openwrt/reussir-migration-routeur/">OpenWRT : Réussir sa Migration Routeur</a></li>
+<li><a href="https://blog.journalduhacker.net/index.php?article616/liens-interessants-journal-du-hacker-semaine-49-2026">Liens intéressants Journal du hacker semaine #49</a></li>
+<li><a href="https://dev.to/cristian_barlutiu/i-built-orc-an-open-source-tool-to-orchestrate-ai-coding-agents-into-workflows-1c9o">I built Orc: an open-source tool to orchestrate AI coding agents into workflows</a></li>
+<li><a href="https://dev.to/alexcarteruk/kubernetes-eventos-utiles-para-emails-de-prueba-3fi8">Kubernetes: eventos útiles para emails de prueba</a></li>
+<li><a href="https://dev.to/icode49_technolabs_19d386/jwt-vs-session-authentication-how-they-work-and-which-should-developers-choose-2gkf">JWT vs. Session Authentication: How They Work and Which Should Developers Choose?</a></li>
+<li><a href="https://dev.to/rigalpatel001/why-do-machine-learning-models-fail-to-generalise-after-deployment-1ldg">Why Do Machine Learning Models Fail to Generalise After Deployment?</a></li>
+<li><a href="https://dev.to/narrativebrandlabsinsights/how-to-find-duplicate-companies-in-a-crm-export-with-sql-3fo6">How to find duplicate companies in a CRM export with SQL</a></li>
+<li><a href="https://dev.to/umerfarooqofficial/the-red-border-was-shouting-nvda-heard-nothing-10eh">The Red Border Was Shouting. NVDA Heard Nothing</a></li>
+<li><a href="https://dev.to/xenonstudio/route-a-wrap-quote-with-a-small-testable-rules-function-c9">Route a Wrap Quote With a Small, Testable Rules Function</a></li>
+<li><a href="https://dev.to/linkguardtools/measuring-the-dead-air-in-a-podcast-without-uploading-it-20-ms-rms-frames-in-one-html-file-1p9i">Measuring the dead air in a podcast without uploading it: 20 ms RMS frames in one HTML file</a></li>
+<li><a href="https://dev.to/almighty3d/eliminating-air-lock-in-3d-printed-sla-resin-funnels-vented-spout-zero-support-cone-math-2cgj">Eliminating Air-Lock in 3D Printed SLA Resin Funnels: Vented Spout &amp; Zero-Support Cone Math</a></li>
+<li><a href="https://dev.to/almighty3d/ikea-skadis-5x15-mm-slot-clearances-side-flat-strong-pegboard-hook-stl-geometry-in-typescript-5804">IKEA Skadis 5x15 mm Slot Clearances &amp; Side-Flat Strong Pegboard Hook STL Geometry in TypeScript</a></li>
+<li><a href="https://dev.to/almighty3d/3d-printed-aa-aaa-18650-21700-battery-holder-clearances-watertight-stl-math-in-typescript-4dil">3D Printed AA, AAA, 18650 &amp; 21700 Battery Holder Clearances &amp; Watertight STL Math in TypeScript</a></li>
+<li><a href="https://dev.to/samellis/how-to-run-a-photo-scavenger-hunt-for-a-group-with-mixed-mobility-j2j">How to run a photo scavenger hunt for a group with mixed mobility</a></li>
+</ul>
+</section><footer class="sources"><h3 id="sources-consultees">Sources consultées</h3>
+<p>8 sources ont fourni des articles (sur 14 configurées) : Journal du Hacker · Le Monde Informatique · Jenkins Blog · MIT Technology Review IA · DEV Community · The Hacker News · CERT-FR Alertes · CERT-FR Avis. Sans article sur la période : SonarQube Releases, GitLab Blog, Harbor Releases, Agence du Numérique en Santé, TechCrunch (alt), Open Source Initiative.</p></footer>
+</div></body></html>
